@@ -1,0 +1,1124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{tikz,enumitem}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\setlist[enumerate]{label=(\arabic*),topsep=3pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.15}
+\title{Sound, spins and percolation in cadmium crystals}
+\author{Lynx and Claude}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The crystal of cadmium is made of planes which are far from each other, and 1/4 of its nuclei, placed at random, have spin $1/2$. We compute the speed of sound in this crystal, and we study then the spins, which form a kind of diluted silver. The average over the random places can be done exactly in several situations. For the spin echo we obtain a product over the atoms, and a model with 3 parameters, where the close neighbors want to be parallel, and with only the usual magnetic forces, explains an experiment from 1969. A second model, with opposite sign for the first neighbors, gives a comparable agreement, and we show that the echo of a single crystal would decide between the 2 models. We compute the entropy, as a polynomial in the concentration at each order in the inverse temperature, up to order 7 for the main couplings, and up to order 3 for all the forces, and also by using random samples with up to 21 spins. We prove then that ferromagnetic spins $1/2$ are less ordered than the Potts model with 4 states, so that no order is possible at small concentration. For the main couplings we compute the coefficient in the law of Bloch, and we ask if in the diluted case this is given by the diffusion on the percolation cluster. Natural cadmium is just above the percolation threshold, and with the first model our simulations suggest an ordering temperature of about 1.6 nanokelvins for the main couplings, and a bigger one when all the forces are taken into account. With the second model the full crystal is not a ferromagnet, but has stripes. In both cases, without magnetic field, the order must appear inside the superconductor. There a uniform order is not possible, and we show that at $p=1$ the ferromagnet of the first model must become a helix, with a period of about 150 \AA, which could be seen with neutrons.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section{Introduction}
+
+Cadmium is the neighbor of silver in the periodic table, and its crystal is quite special. The atoms form planes, with 6 neighbors at distance $2.97$ \AA\ in the same plane, and the next 6 neighbors, in the 2 planes nearby, are at $3.26$ \AA. When packing balls these distances would be equal. This stretching can be heard, because sound goes 1.5 times faster in the planes than along the axis \cite{gsi}. It is also felt by the spins of the nuclei, and these are our main subject.
+
+In silver all the nuclei have spin $1/2$, and they were studied down to temperatures of less than 1 nanokelvin, see \cite{olo}, and also \cite{tcs}. In cadmium only the isotopes 111 and 113 have a spin, which is again $1/2$, and they form 25\% of the atoms, at random places. We have therefore a diluted version of silver, on another lattice. As far as we know, there is no experiment about the order of these spins. What we have are measurements of their resonance, from around 1970, in the paper of Alloul and Deltour \cite{ade}, and in the thesis of Tiffen \cite{tif}, see also \cite{aht}. We will explain what these measurements say, and what we can expect at very low temperatures.
+
+The average over the random places of the spins can be done exactly, in several situations. The first one is the spin echo, where the nuclei precess in a big magnetic field, are reversed after a time $\tau$, and give a signal at the time $2\tau$:
+
+\begin{main}
+Assume that the spins occupy each place with probability $c$, independently, and that only the parts $f_jS_0^zS_j^z$ of their couplings, along the field, matter. At high temperature the average echo is
+$$E(2\tau)=\prod_j\left(1-c+c\cos(2\pi f_j\tau)\right)$$
+with $f_j$ being the coupling of the atom $0$ with the atom $j$, measured in Hz.
+\end{main}
+
+This formula appears, in a slightly different form, in \cite{ade}, \cite{afr}. In \cite{ade} it was used for 2 types of neighbors, at a time when computing with hundreds of neighbors was not easy. We will compare the whole formula with the whole measured curve. With the form of the couplings predicted by the theory of electrons \cite{rki}, and with the usual magnetic forces, there are 3 parameters, and the agreement is very good, over almost 3 decades. In this model the close neighbors want to be parallel, contrary to those of silver, and the big anisotropic force found in \cite{ade} is not needed. However, there is a second model, also with 3 parameters, where the first neighbors want to be opposite, which agrees almost as well with the experiment. The 2 models have almost the same echo for a powder, but for a single crystal the echoes are very different, so the question can be decided by an experiment.
+
+A second exact average is that of the entropy, at high temperature. The Hamiltonian is a sum over the pairs of atoms having a spin, as follows, with $J_{ij}$ coming from the electrons, and with $B_{ij}$ being the magnetic coupling, which decays as the cube of the distance, and with $u_{ij}$ being unit vectors:
+$$H=\sum_{(ij)}J_{ij}S_iS_j+B_{ij}\left(S_iS_j-3(S_iu_{ij})(S_ju_{ij})\right)$$
+
+We have then the following result, with $p$ being the concentration, meaning that each atom has a spin with probability $p$:
+
+\begin{main}
+The entropy per atom, averaged over the places of the spins, is
+$$S=p\ln2+\sum_{n\geq2}\frac{(1-n)(-1)^n\kappa_n}{n!\,T^n}$$
+as a formal series in $1/T$, with $\kappa_n$ being a polynomial in $p$, of degree at most $n$, and divisible by $p^2$.
+\end{main}
+
+The fact that we have polynomials goes back to Rushbrooke \cite{rus}. We will compute them up to order 7 for the main couplings, and up to order 3 for all the forces, and we will prove that the sums over the crystal, which are delicate for the magnetic forces, converge at any order. As an application, we will obtain the temperature of the spins, in terms of their polarization in a big field, as it was done in \cite{tcs} for silver.
+
+Regarding now the order at low temperature, dilution has a dramatic effect. The spins must form an infinite network, and with 12 neighbors this happens for $p>p_c$, with $p_c\simeq0.1993$, as computed in \cite{lmz}. Natural cadmium, with $p=0.25$, is just above this. We will prove the following result, valid at any temperature:
+
+\begin{main}
+Assume that all the couplings are of type $J_{ij}\leq0$, with no magnetic forces. Then for any places of the spins we have
+$$0\leq\,<\sigma_x^z\sigma_y^z>\,\leq P_4(x\leftrightarrow y)\leq P(x\leftrightarrow y)$$
+with $P_4$ being the probability of connection in the random cluster model with $4$ states, having the same couplings, and with $P$ being the one for independent bonds, open with probability $1-e^{-|J_{ij}|/T}$. In particular, there is no order when the occupied atoms and the open bonds do not form an infinite cluster.
+\end{main}
+
+The random cluster model with 4 states describes the Potts model with 4 states \cite{fka}, so the quantum spins $1/2$ are less ordered than the classical spins of Potts. We will see that the same holds in a magnetic field, and that the number 4 is optimal. The proof uses the random permutations from \cite{lch}, \cite{tot}, and the method of comparison from \cite{bue}. For the true ordering temperature we use the same random permutations, on a computer. With the couplings of the first 12 neighbors, from the first model, we obtain 42 nanokelvins for the full crystal, but only about $1.6$ nanokelvins for natural cadmium, while the mean field value would be 16. The far couplings and the magnetic forces, which decay slowly, help the order, and we estimate that the temperature becomes several times bigger. At such temperatures cadmium is a superconductor, unless there is a magnetic field, which would align the spins by itself. Thus the order of the nuclei must appear inside the superconductor, as it was observed for indium in the compound AuIn$_2$ \cite{rhp}.
+
+The paper is organized as follows. In section 2 we compute the speeds of sound. In section 3 we introduce the spins, and discuss percolation. In sections 4 and 5 we study the couplings, by using the echo, and the resonance line of rotated samples. In section 6 we compute the entropy. In sections 7 and 8 we discuss the order at low temperature, with the 12 neighbors only, and in section 9 we discuss it with all the forces. Finally, in section 10 we discuss superconductivity, and what an experiment could see.
+
+\section{The stretched crystal and its sound}
+
+The atoms of cadmium form triangular lattices, with side $a$, placed in horizontal planes. The planes are of type $ABAB\ldots$, with the atoms of a plane being above and below the centers of the triangles of the neighboring planes, and $c$ is the distance after which the picture repeats. For balls we would have $c/a=\sqrt{8/3}=1.633$, but for cadmium this number is $1.86$. We will use the values from \cite{ade}, namely $a=2.973$ \AA\ and $c/a=1.864$. Here are the 2 types of neighbors, with couplings $J_1,J_2$, that we will need later:
+
+\begin{center}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.42cm,.32cm)},z={(0cm,1cm)},scale=1.75]
+\foreach \z in {0,1.864} {\foreach \i/\j in {0/0,1/0,2/0,0/1,1/1,2/1} \node[circle,fill=brown!70,inner sep=1.7pt] at ({\i+\j/2},{\j*.866},\z) {};
+\draw[gray!50] (0,0,\z)--(2,0,\z)--(2.5,.866,\z)--(.5,.866,\z)--cycle (.5,.866,\z)--(1,0,\z)--(1.5,.866,\z)--(2,0,\z);}
+\foreach \i in {0,1} \node[circle,fill=brown!70,inner sep=1.7pt] at ({\i+.5},.289,.932) {};
+\draw[gray!50] (.5,.289,.932)--(1.5,.289,.932);
+\draw[magenta,very thick] (0,0,0)--(1,0,0) (1,0,0)--(.5,.866,0) (0,0,0)--(.5,.866,0);
+\draw[blue,very thick] (0,0,0)--(.5,.289,.932) (1,0,0)--(.5,.289,.932) (.5,.866,0)--(.5,.289,.932);
+\draw[blue,thick,dashed] (.5,.289,.932)--(0,0,1.864) (.5,.289,.932)--(1,0,1.864) (.5,.289,.932)--(.5,.866,1.864);
+\node[magenta] at (.5,0,-.17) {$J_1$};\node[blue] at (.13,0,.58) {$J_2$};
+\node at (3.3,0,.0) {$A$};\node at (3.3,0,.932) {$B$};\node at (3.3,0,1.864) {$A$};
+\end{tikzpicture}
+
+{\small The 2 types of neighbors, in the planes (magenta), and between the planes (blue).}
+\end{center}
+
+The elastic constants of this crystal were measured by Garland and Silverman \cite{gsi}, from the speed of ultrasound. The values extrapolated to 0 K, with the correction published later by the same authors, which amounts in multiplying everything by $0.988$, are as follows, in units of $10^{10}$ Pa:
+$$c_{11}=12.92\quad,\quad c_{33}=5.668\quad,\quad c_{44}=2.420\quad,\quad c_{12}=3.999\quad,\quad c_{13}=4.095$$
+
+We set $c_{66}=(c_{11}-c_{12})/2$, and we denote by $\rho$ the density of the crystal. The speeds depend on the angle $\theta$ between the direction of propagation and the axis, the formulas being the usual ones for the hexagonal crystals:
+
+\begin{proposition}
+There are $3$ waves for each direction. The first one, which is transverse, has speed given by
+$$\rho v_3^2=c_{66}\sin^2\theta+c_{44}\cos^2\theta$$
+and the other $2$ speeds are given by $2\rho v_{1,2}^2=A+B\pm\sqrt{(A-B)^2+4C^2}$, with
+$$A=c_{11}\sin^2\theta+c_{44}\cos^2\theta\quad,\quad B=c_{44}\sin^2\theta+c_{33}\cos^2\theta\quad,\quad C=(c_{13}+c_{44})\sin\theta\cos\theta$$
+and these waves are longitudinal and transverse at $\theta=0$, and at $\theta=\pi/2$.
+\end{proposition}
+
+\begin{proof}
+For a wave in the direction $n=(\sin\theta,0,\cos\theta)$, with displacement $u$, the equation of motion is $\rho v^2u=\Gamma u$, with $\Gamma_{ik}=\sum_{jl}c_{ijkl}n_jn_l$. For a hexagonal crystal $\Gamma_{12}=\Gamma_{23}=0$, so the horizontal displacement orthogonal to $n$ gives the first wave, with $\rho v^2=\Gamma_{22}$. The other 2 displacements give the $2\times2$ matrix with diagonal $A,B$, and with $C$ outside the diagonal, whose eigenvalues are those in the statement. At $\theta=0,\pi/2$ we have $C=0$, which gives the last assertion.
+\end{proof}
+
+The speeds, computed by the program {\tt sound.py}, are as follows, in meters per second:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+wave&along the axis&in the planes\\
+\hline
+longitudinal, $v_1$&2538&3832\\
+\hline
+transverse, $v_2$&1658&1658\\
+\hline
+transverse, $v_3$&1658&2252\\
+\hline
+\end{tabular}
+\end{center}
+
+Here is the picture, with the distance to the origin being the speed in the corresponding direction, and with the axis being vertical. The slowest wave is not in one of these directions, but at $37^\circ$ from the axis, where $v_2=1548$ m/s:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[->] (0,0)--(5.5,0) node[right] {\small planes};\draw[->] (0,0)--(0,3.9) node[right] {\small axis};
+\foreach \x in {1,2,3,4} \draw ({1.25*\x},.06)--({1.25*\x},-.06) node[below] {\small $\x$};
+\foreach \x in {1,2,3} \draw (.06,{1.25*\x})--(-.06,{1.25*\x}) node[left] {\small $\x$};
+\draw[magenta,very thick] plot[smooth] coordinates {(0.00,3.17) (0.34,3.19) (0.69,3.21) (1.05,3.24) (1.45,3.25) (1.86,3.21) (2.29,3.14) (2.71,3.01) (3.12,2.81) (3.51,2.55) (3.88,2.24) (4.19,1.86) (4.45,1.45) (4.64,0.99) (4.75,0.50) (4.79,0.00)};
+\draw[blue,very thick] plot[smooth] coordinates {(0.00,2.07) (0.21,2.07) (0.44,2.06) (0.66,2.05) (0.90,2.03) (1.14,1.98) (1.39,1.90) (1.62,1.81) (1.86,1.68) (2.09,1.51) (2.29,1.33) (2.48,1.10) (2.61,0.85) (2.73,0.58) (2.79,0.29) (2.81,0.00)};
+\draw[brown,very thick] plot[smooth] coordinates {(0.00,2.07) (0.21,2.05) (0.43,1.99) (0.61,1.90) (0.80,1.80) (0.98,1.69) (1.14,1.56) (1.30,1.44) (1.45,1.30) (1.60,1.16) (1.72,1.00) (1.85,0.83) (1.94,0.62) (2.01,0.43) (2.06,0.21) (2.07,0.00)};
+\node[magenta] at (3.75,2.65) {$v_1$};\node[blue] at (2.5,1.75) {$v_3$};\node[brown] at (1.25,1.05) {$v_2$};
+\end{tikzpicture}
+
+{\small The speeds of sound in cadmium, in km/s.}
+\end{center}
+
+As a check, we can compute the Debye temperature, which is given by the average of $v^{-3}$ over the waves and directions, and which describes the heat capacity at low temperature. One of the 3 averages can be computed explicitly, as follows:
+
+\begin{theorem}
+The Debye temperature of the crystal is given by
+$$\Theta=\frac{h}{k_B}\left(\frac{3}{4\pi V}\right)^{1/3}\left(\frac{I_1+I_2+I_3}{3}\right)^{-1/3}$$
+with $V$ being the volume per atom, with $I_1,I_2,I_3$ being the averages over the directions of $v_1^{-3},v_2^{-3},v_3^{-3}$, and with $I_3=\rho^{3/2}/(c_{66}\sqrt{c_{44}})$. For cadmium we obtain $\Theta=212.7$ K.
+\end{theorem}
+
+\begin{proof}
+The first formula is the definition of $\Theta$, coming from the number of waves with frequency less than $\nu$, which is $\frac{4\pi}{3}\nu^3\sum_iI_i$ per unit volume, and which must be equal to $3/V$ at $h\nu=k_B\Theta$. Regarding $I_3$, with $z=\cos\theta$ we have to compute
+$$I_3=\rho^{3/2}\int_0^1\frac{dz}{(c_{66}+(c_{44}-c_{66})z^2)^{3/2}}=\rho^{3/2}\left[\frac{z}{c_{66}\sqrt{c_{66}+(c_{44}-c_{66})z^2}}\right]_0^1$$
+and this gives the formula in the statement. The other 2 averages are computed numerically, by {\tt sound.py}.
+\end{proof}
+
+This agrees with the value found in \cite{gsi}, which is 212 K after the correction, and the measurements of the heat capacity give $209.0\pm2.3$ K \cite{phi}. The slow transverse wave $v_2$ alone gives 63\% of the sum $I_1+I_2+I_3$, so at low temperature most of the heat of the vibrations is in this wave.
+
+The crystal is also much softer along the axis. From the same constants, and by assuming that everything is linear, a pressure of 1 GPa makes the axis shorter by $1.40\%$, and the planes smaller by only $0.25\%$, so $c/a$ goes down to $1.843$. Thus the 2 distances between the neighbors, whose ratio is $1.096$, can be changed one with respect to the other. This is interesting for the spins, whose couplings $J_1,J_2$ correspond to these 2 distances, although in a metal the couplings depend on the electrons too. We discuss now these spins.
+
+\section{Diluted spins and percolation}
+
+The isotopes of cadmium with an even number of neutrons have no spin. The isotopes 111 and 113, which form 12.80\% and 12.22\% of the atoms, have spin $1/2$, with magnetic moments $-0.595$ and $-0.622$, in nuclear magnetons. We denote by $S_i=\sigma_i/2$ the spins, with $\sigma$ being the Pauli matrices.
+
+\begin{definition}
+Each atom of the crystal has a spin $1/2$ with probability $p$, independently of the other atoms, and the energy of these spins is
+$$H=\sum_{(ij)}J_{ij}S_iS_j+B_{ij}\left(S_iS_j-3(S_iu_{ij})(S_ju_{ij})\right)$$
+with $J_{ij}$ depending only on the distance, with $B_{ij}=B(a/r_{ij})^3$, and with $u_{ij}$ being the unit vector in the direction from $i$ to $j$.
+\end{definition}
+
+The magnetic coupling is known, and between 2 nuclei of type 111, which are neighbors in a plane, we have $B/h=0.207$ kHz. For the pairs of type 111-113 and 113-113 this must be multiplied by $1.046$ and $1.094$. We assume that the same holds for $J_{ij}$, which is a very good approximation, because these couplings are also proportional to the magnetic moments. We will neglect this difference, except in section 5, and we will take $p=0.25$ for natural cadmium. We will measure the couplings in kHz, or in nanokelvins, with 1 kHz being 48.0 nK. As for $J_{ij}$, this comes from the electrons of the metal, with $J_{ij}<0$ meaning that the spins want to be parallel. We will find its values in the next section.
+
+Let us first look at the places of the spins. We say that 2 spins are neighbors when they are at one of the distances corresponding to $J_1,J_2$. Each atom has 12 such neighbors, and the network is the same as for the packing of balls. The following facts are well-known:
+
+\begin{proposition}
+When each atom has a spin with probability $p$, the following happen:
+\begin{enumerate}
+\item With the $12$ neighbors, there is an infinite cluster of spins for $p>p_c$, and no such cluster for $p<p_c$, with $p_c\simeq0.1993$.
+
+\item With the $6$ neighbors in one plane, the same holds, with $p_c=1/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The value of $p_c$ in (1) was computed in \cite{lmz}, by simulations, and the value in (2), for the triangular lattice, is exact \cite{kes}, \cite{sye}.
+\end{proof}
+
+Thus natural cadmium, with $p=0.25$, is above the first threshold, but not much, and it is far below the second one. We obtained with the program {\tt perc.c}, on finite samples, the following numbers. In the whole crystal 89\% of the spins belong to the infinite cluster. In a single plane there are only small islands, with a spin belonging on average to an island of $5.6$ spins. Here is a part of such a plane, with $p=1/4$:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02]
+\foreach \p in {(0.00,2.60),(0.25,3.03),(0.00,1.73),(0.25,2.17),(0.50,2.60),(0.00,0.87),(1.00,2.60),(1.25,3.03),(0.00,0.00),(0.25,0.43),(0.75,1.30),(1.00,1.73),(1.25,2.17),(1.50,2.60),(1.75,3.03),(2.00,3.46),(0.50,0.00),(1.00,0.87),(1.25,1.30),(1.50,1.73),(1.75,2.17),(2.00,2.60),(2.25,3.03),(2.50,3.46),(1.00,0.00),(1.25,0.43),(1.50,0.87),(1.75,1.30),(2.00,1.73),(2.25,2.17),(2.75,3.03),(3.00,3.46),(1.75,0.43),(2.00,0.87),(2.25,1.30),(2.50,1.73),(2.75,2.17),(3.25,3.03),(3.50,3.46),(2.00,0.00),(2.25,0.43),(2.50,0.87),(2.75,1.30),(3.00,1.73),(3.25,2.17),(4.00,3.46),(2.50,0.00),(3.25,1.30),(3.50,1.73),(3.75,2.17),(4.00,2.60),(4.25,3.03),(4.50,3.46),(3.00,0.00),(3.50,0.87),(3.75,1.30),(4.00,1.73),(4.25,2.17),(4.50,2.60),(5.00,3.46),(3.50,0.00),(3.75,0.43),(4.00,0.87),(4.25,1.30),(4.50,1.73),(4.75,2.17),(5.00,2.60),(5.50,3.46),(4.00,0.00),(4.25,0.43),(4.50,0.87),(4.75,1.30),(5.25,2.17),(5.50,2.60),(5.75,3.03),(6.00,3.46),(4.50,0.00),(5.00,0.87),(5.25,1.30),(5.50,1.73),(6.00,2.60),(6.25,3.03),(6.50,3.46),(5.00,0.00),(5.25,0.43),(5.50,0.87),(5.75,1.30),(6.00,1.73),(6.25,2.17),(6.75,3.03),(7.00,3.46),(5.50,0.00),(5.75,0.43),(6.25,1.30),(6.75,2.17),(7.00,2.60),(7.25,3.03),(6.00,0.00),(6.50,0.87),(6.75,1.30),(7.00,1.73),(7.25,2.17),(7.50,2.60),(8.00,3.46),(6.50,0.00),(6.75,0.43),(7.25,1.30),(7.50,1.73),(7.75,2.17),(8.50,3.46),(7.00,0.00),(7.25,0.43),(7.50,0.87),(7.75,1.30),(8.00,1.73),(8.25,2.17),(8.50,2.60),(8.75,3.03),(8.00,0.87),(8.50,1.73),(8.75,2.17),(9.00,2.60),(9.25,3.03),(8.00,0.00),(8.50,0.87),(8.75,1.30),(9.00,1.73),(9.50,2.60),(9.75,3.03),(10.00,3.46),(8.50,0.00),(9.00,0.87),(9.25,1.30),(9.50,1.73),(10.00,2.60),(10.25,3.03),(10.50,3.46),(9.00,0.00),(9.25,0.43),(9.50,0.87),(9.75,1.30),(10.25,2.17),(10.50,2.60),(9.50,0.00),(9.75,0.43),(10.00,0.00),(10.25,0.43),(10.50,0.87),(10.50,0.00)} \fill[brown!45] \p circle (.045);
+\draw[blue,thick] (0.00,3.46)--(0.50,3.46) (0.50,3.46)--(1.00,3.46) (0.75,3.03)--(1.00,3.46) (0.75,3.03)--(0.50,3.46) (1.00,3.46)--(1.50,3.46) (0.25,1.30)--(0.50,1.73) (0.50,1.73)--(0.75,2.17) (0.50,0.87)--(0.25,1.30) (0.75,0.43)--(0.50,0.87) (2.50,2.60)--(3.00,2.60) (3.00,2.60)--(3.50,2.60) (3.50,2.60)--(3.75,3.03) (2.75,0.43)--(3.25,0.43) (2.75,0.43)--(3.00,0.87) (3.25,0.43)--(3.00,0.87) (4.75,3.03)--(5.25,3.03) (6.25,0.43)--(6.00,0.87) (7.75,3.03)--(8.25,3.03) (7.75,3.03)--(7.50,3.46) (8.00,2.60)--(8.25,3.03) (8.00,2.60)--(7.75,3.03) (9.00,3.46)--(9.50,3.46) (7.50,0.00)--(7.75,0.43) (7.75,0.43)--(8.25,0.43) (8.25,0.43)--(8.75,0.43) (9.25,2.17)--(9.75,2.17) (10.00,1.73)--(10.50,1.73) (10.00,1.73)--(9.75,2.17) (10.00,0.87)--(10.25,1.30) (10.25,1.30)--(10.50,1.73) (10.25,1.30)--(10.00,1.73);
+\foreach \p in {(0.00,3.46),(0.50,3.46),(0.75,3.03),(1.00,3.46),(0.25,1.30),(0.50,1.73),(0.75,2.17),(1.50,3.46),(0.50,0.87),(0.75,0.43),(2.50,2.60),(1.50,0.00),(3.00,2.60),(3.50,2.60),(3.75,3.03),(2.75,0.43),(3.00,0.87),(3.25,0.43),(4.75,3.03),(5.25,3.03),(5.00,1.73),(4.75,0.43),(5.75,2.17),(6.50,2.60),(6.00,0.87),(6.50,1.73),(7.50,3.46),(6.25,0.43),(7.75,3.03),(7.00,0.87),(8.00,2.60),(8.25,3.03),(9.00,3.46),(7.50,0.00),(7.75,0.43),(8.25,1.30),(9.50,3.46),(8.25,0.43),(9.25,2.17),(8.75,0.43),(9.75,2.17),(10.00,1.73),(10.00,0.87),(10.25,1.30),(10.50,1.73)} \fill[magenta] \p circle (.085);
+\end{tikzpicture}
+
+{\small The spins (magenta) in one plane of cadmium, with the bonds between neighbors (blue).}
+\end{center}
+
+So the coupling between the planes, which is weakened by the stretching, is what makes the network infinite. We should mention that the concentration is not a fixed number. For measuring the isotope effect in superconductivity, samples made of more than $97\%$ of a single isotope without spin were used in \cite{fdi}, with $p$ between $0.004$ and $0.013$, and in principle all the values of $p$ between 0 and 1 are possible.
+
+\section{The echo of the random spins}
+
+In order to find the couplings we use the experiment of Alloul and Deltour \cite{ade}. In a big magnetic field the 2 isotopes have different frequencies, and one looks only at the isotope 111. The spins are first put in the plane orthogonal to the field, where they precess. The frequencies are slightly different, because the field is not uniform, so the signal disappears. After a time $\tau$ all the spins 111 are reversed, and at the time $2\tau$ they come together again. This is the echo. What does not come together are the effects of the couplings between the spins 111, because these spins are reversed together.
+
+In an alloy, with some manganese added, the frequencies of neighboring atoms are different enough so that the spins cannot exchange their directions, and only the products $S_i^zS_j^z$ along the field matter. For 2 different isotopes this happens in the pure metal too, because in a big field their frequencies are always very different. For a pair of spins their coefficient is
+$$f_{ij}=J_{ij}+B_{ij}(1-3\cos^2\theta_{ij})$$
+with $\theta_{ij}$ being the angle between the pair and the field. This number depends on the direction of the field, and when changing this direction it can change its sign, a fact which will be important later. Also, for $\cos^2\theta_{ij}=1/3$ the magnetic part vanishes, and this will be used in the next section. We have the following result, with the couplings measured in frequency units:
+
+\begin{theorem}
+Assume that the spins of the resonant isotope occupy each place with probability $c$, independently, that their couplings are of the form $\sum_{(ij)}f_{ij}S_i^zS_j^z$, and that the temperature is high. Assume also that the reversal is perfect, and concerns only this isotope, and that the other spins do not move. Then the average echo is
+$$E(2\tau)=\prod_{j\neq0}\left(1-c+c\cos(2\pi f_{0j}\tau)\right)$$
+with $0$ being an atom having a resonant spin. Moreover, the couplings with the other isotope do not contribute.
+\end{theorem}
+
+\begin{proof}
+The spin at $0$ precesses with frequency $\nu_0+\sum_jf_{0j}s_j$, with $s_j=\pm1/2$ being the value of $S_j^z$, and with $\nu_0$ coming from the field, and from the spins of the other isotope. When reversing all the resonant spins, $\nu_0$ keeps its value and $s_j$ changes sign. In terms of the phase, which itself changes sign, the contributions of $\nu_0$ before and after cancel, and those of $s_j$ add up. Thus, the phase at the time $2\tau$ is $2\pi\cdot2\tau\sum_jf_{0j}s_j$, with the sum being over the occupied places. At the temperatures of the experiment the signs of $s_j$ are independent, and uniformly distributed, so the average over them is:
+$$\prod_{j\ {\rm occupied}}\frac{e^{2\pi if_{0j}\tau}+e^{-2\pi if_{0j}\tau}}{2}=\prod_{j\ {\rm occupied}}\cos(2\pi f_{0j}\tau)$$
+
+Finally, each $j$ is occupied with probability $c$, and by independence the average of the product is the product of the averages, which are $1-c+c\cos(2\pi f_{0j}\tau)$.
+\end{proof}
+
+For a powder, as in \cite{ade}, we must also average over the directions of the field. If a single type of neighbors contributes, with $f\simeq J+B$, we have a signal which comes back at $2\tau=2/|f|$. In \cite{ade} there are 2 such periods, $3.1$ and $4.2$ milliseconds, coming from the neighbors in the planes, and between the planes, and by using this, along with the width of the line of pure cadmium, the values found there are as follows, in kHz:
+$$J_1=-0.51\quad,\quad J_2=-0.38\quad,\quad B=-0.21$$
+
+With our program {\tt echo.py} we obtain, for these values, the periods $3.12$ and $4.15$, as it should be. However, there are 2 problems. First, the magnetic forces have $B=0.207$, so the electrons must produce an anisotropic force which is twice bigger, and of opposite sign. Second, the measured curve itself, which is given in Figure 4 of \cite{ade}, is not explained by 2 types of neighbors. In order to understand this curve we need the far neighbors as well, and these can be taken from the theory of Ruderman and Kittel \cite{rki}, which gives, for free electrons:
+$$J(r)\sim F(2k_Fr)\quad,\quad F(x)=\frac{x\cos x-\sin x}{x^4}$$
+
+Here $k_F$ is computed from the density of the electrons, 2 for each atom. In a real metal we can expect changes in $k_F$, and also some damping, because the electrons are scattered by the impurities. So, let us use the following formula, with 3 parameters $A,\lambda,\mu$:
+$$J(r)=A\,\frac{F(2\lambda k_Fr)}{|F(2k_Fa)|}\,e^{-(r-a)/\mu}$$
+
+With the usual magnetic forces, $B=0.207$, the best values are $A=0.374\pm0.004$, $\lambda=1.038\pm0.007$ and $\mu=18\pm2$ \AA. Thus $\lambda$ is close to 1, as it should be for almost free electrons, and $\mu$ is about 6 times the distance between neighbors, so many far neighbors are important. Here is the result:
+
+\begin{center}
+\begin{tikzpicture}[scale=.98]
+\draw (0,0) rectangle (11,6.4);
+\foreach \x in {1,2,3,4,5} \draw (2*\x,0)--(2*\x,.12) node[below=4pt] {\small $\x$};
+\node at (10.6,-.38) {\small ms};
+\foreach \y/\l in {6/1,4/.1,2/.01,0/.001} \draw (0,\y)--(.12,\y) node[left=4pt] {\small $\l$};
+\draw[brown,thick,dashed] plot[smooth] coordinates {(0.00,6.00) (0.30,5.97) (0.60,5.86) (0.90,5.70) (1.20,5.47) (1.50,5.21) (1.80,4.92) (2.10,4.62) (2.40,4.33) (2.70,4.07) (3.00,3.87) (3.30,3.73) (3.60,3.66) (3.90,3.66) (4.20,3.71) (4.50,3.80) (4.80,3.91) (5.10,4.02) (5.40,4.13) (5.70,4.22) (6.00,4.29) (6.30,4.35) (6.60,4.37) (6.90,4.37) (7.20,4.35) (7.50,4.30) (7.80,4.22) (8.10,4.13) (8.40,4.03) (8.70,3.93) (9.00,3.83) (9.30,3.75) (9.60,3.69) (9.90,3.64) (10.20,3.60) (10.50,3.57) (10.80,3.54)};
+\draw[blue,very thick] plot[smooth] coordinates {(0.00,6.00) (0.30,5.96) (0.60,5.86) (0.90,5.68) (1.20,5.45) (1.50,5.17) (1.80,4.85) (2.10,4.53) (2.40,4.21) (2.70,3.91) (3.00,3.64) (3.30,3.41) (3.60,3.22) (3.90,3.07) (4.20,2.94) (4.50,2.84) (4.80,2.74) (5.10,2.66) (5.40,2.57) (5.70,2.48) (6.00,2.38) (6.30,2.27) (6.60,2.15) (6.90,2.02) (7.20,1.87) (7.50,1.73) (7.80,1.58) (8.10,1.45) (8.40,1.32) (8.70,1.22) (9.00,1.12) (9.30,1.03) (9.60,0.95) (9.90,0.87) (10.20,0.79) (10.50,0.71) (10.80,0.63)};
+\draw[brown] plot[smooth] coordinates {(0.00,6.00) (0.20,5.98) (0.40,5.93) (0.60,5.85) (0.80,5.73) (1.00,5.59) (1.20,5.42) (1.40,5.24) (1.60,5.04) (1.80,4.83) (2.00,4.61) (2.20,4.40) (2.40,4.20) (2.60,4.00) (2.80,3.81) (3.00,3.65) (3.20,3.49) (3.40,3.36) (3.60,3.24) (3.80,3.13) (4.00,3.04) (4.20,2.96) (4.40,2.89) (4.60,2.83) (4.80,2.77) (5.00,2.72) (5.20,2.66) (5.40,2.61) (5.60,2.55) (5.80,2.48) (6.00,2.41) (6.20,2.33) (6.40,2.24) (6.60,2.14) (6.80,2.04) (7.00,1.93) (7.20,1.81) (7.40,1.70) (7.60,1.59) (7.80,1.48) (8.00,1.39) (8.20,1.30) (8.40,1.24) (8.60,1.18) (8.80,1.14) (9.00,1.12) (9.20,1.11) (9.40,1.11) (9.60,1.12) (9.80,1.12) (10.00,1.13) (10.20,1.14) (10.40,1.14) (10.60,1.13) (10.80,1.11)};
+\foreach \p in {(0.70,5.81),(1.18,5.48),(1.40,5.27),(1.58,4.97),(1.76,4.85),(1.99,4.55),(2.24,4.29),(2.35,4.20),(2.60,3.96),(2.80,3.81),(2.97,3.66),(3.20,3.52),(3.38,3.38),(3.59,3.27),(3.82,3.15),(4.01,3.03),(4.22,2.96),(4.40,2.88),(4.60,2.83),(4.81,2.75),(5.01,2.70),(5.21,2.66),(5.41,2.60),(5.60,2.55),(5.82,2.49),(5.98,2.45),(6.19,2.35),(6.39,2.29),(6.60,2.15),(6.76,2.03),(7.00,1.90),(7.17,1.83),(7.40,1.71),(7.58,1.62),(7.81,1.59),(8.00,1.55),(8.21,1.48),(8.42,1.35),(8.61,1.28),(8.79,1.20),(8.99,1.09),(9.19,0.97),(9.60,0.82),(9.98,0.72),(10.37,0.60),(10.78,0.41)} \fill[magenta] \p circle (.065);
+\node[brown] at (8.7,4.75) {\small 2 types of neighbors};\node[blue] at (3.05,2.35) {\small all neighbors};
+\end{tikzpicture}
+
+{\small The echo of $^{111}$Cd, as function of $2\tau$. The points are read from Figure 4 in \cite{ade}.}
+\end{center}
+
+The agreement holds over almost 3 decades, without adding any other damping. The dashed curve is the one for the values from \cite{ade}, with only 2 types of neighbors. The thin curve is for a second model, discussed below. The couplings found in this way, that we call the first model, are as follows, with an uncertainty of about 0.02 kHz, coming from the fit:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+distance (\AA)&2.97&3.26&4.41&5.15&5.32&5.54\\
+\hline
+number of neighbors&6&6&6&6&12&2\\
+\hline
+$J$ (kHz)&$-0.457$&$-0.411$&0.146&$-0.079$&$-0.086$&$-0.064$\\
+\hline
+$J$ (nK)&$-21.9$&$-19.7$&7.0&$-3.8$&$-4.1$&$-3.1$\\
+\hline
+\end{tabular}
+\end{center}
+
+How sure is this? We tried several other possibilities, with the results below. The error is the average of the squares of the differences, for the decimal logarithm of the signal, divided by our reading errors, estimated at $0.02$ up to $3.8$ ms, then $0.05$ up to $4.7$ ms, and $0.1$ afterwards. So, it should be about 1. The damping is an extra factor $e^{-2\gamma\tau}$, with $\gamma\geq0$ in ms$^{-1}$. The last column is the second moment of the line, whose measured value is $0.15\pm0.01$ kHz$^2$ in \cite{ade}:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+model&$J_1$&$J_2$&$J_3$&$B$&damping&error&moment\\
+\hline
+oscillation, $J_1<0$&$-0.457$&$-0.411$&0.146&0.207&0&1.2&0.129\\
+\hline
+oscillation, any $B$&$-0.470$&$-0.417$&0.146&0.221&0&0.6&0.137\\
+\hline
+oscillation, $J_1>0$&0.464&0.246&$-0.050$&0.207&0.41&2.8&0.102\\
+\hline
+2 couplings, any $B$&$-0.407$&$-0.318$&&0.225&0.58&1.4&0.103\\
+\hline
+3 couplings, any $B$&$-0.330$&$-0.015$&0.256&$-0.466$&0.11&0.6&0.244\\
+\hline
+3 couplings&$-0.066$&$-0.490$&0.155&0.207&0.56&1.0&0.096\\
+\hline
+5 couplings, $J_1>0$&0.540&$-0.271$&$-0.271$&0.207&0&1.3&0.135\\
+\hline
+\end{tabular}
+\end{center}
+
+When $B$ is free, in the models with a reasonable moment we find a value which is close to the magnetic one. Our first conclusion is that no big anisotropic force is needed. The model with $B=-0.466$ has a small error, but its moment is much too big, so it is excluded.
+
+The sign of $J_1$ is more difficult. The echo does not change when changing the signs of all the numbers $f_{ij}$, but the sign of $B$ is known, so the sign of $J_1$ is in principle visible. With the couplings coming from the oscillation, the sign is clearly $J_1<0$. But in the last line of the table we have a model with $J_1>0$, and with no damping, where the first 5 types of neighbors have the following couplings, in kHz:
+$$J_1=0.540\quad,\quad J_2=J_3=-0.271\quad,\quad J_4=J_5=0.091$$
+
+This is what we call the second model. It has 3 parameters too, chosen without a physical reason, but it agrees with the echo almost as well as the first model, and its moment is slightly better. So the echo of the powder does not decide. However, in a single crystal things are different, as follows:
+
+\begin{proposition}
+When the field is along the axis of the crystal, the $12$ close neighbors have
+$$f=J_1+B\quad,\quad f=J_2-0.89B$$
+in the planes, and between the planes. Thus we have $f=-0.25,-0.59$ kHz for the first model, and $f=0.75,-0.46$ kHz for the second one.
+\end{proposition}
+
+\begin{proof}
+The neighbors in the plane have $\cos\theta=0$, which gives the first formula. For the neighbors between the planes $\cos\theta=c/2r$, with $r=3.26$ \AA, so $\cos^2\theta=0.723$, and with $(a/r)^3=0.759$ we obtain the second formula, and then the numbers.
+\end{proof}
+
+Thus for the second model the magnetic force and $J_1$ have the same sign, and the signal must decay quickly. The program {\tt crystal.py} computes the echo by using Theorem 4.1, with the field along the axis, and with the field in the plane, along a line of neighbors, with the following result:
+
+\begin{center}
+\begin{tikzpicture}[scale=.98]
+\draw (0,0) rectangle (9.7,5.8);
+\foreach \x/\l in {1.6/.5,3.2/1,4.8/1.5,6.4/2,8/2.5} \draw (\x,0)--(\x,.12) node[below=4pt] {\small $\l$};
+\node at (9.4,-.36) {\small ms};
+\foreach \y/\l in {5.6/1,2.8/.1,0/.01} \draw (0,\y)--(.12,\y) node[left=4pt] {\small $\l$};
+\draw[blue,very thick] plot[smooth] coordinates {(0.00,5.60) (0.32,5.58) (0.64,5.52) (0.96,5.41) (1.28,5.27) (1.60,5.09) (1.92,4.87) (2.24,4.63) (2.56,4.37) (2.88,4.08) (3.20,3.79) (3.52,3.50) (3.84,3.20) (4.16,2.93) (4.48,2.67) (4.80,2.44) (5.12,2.25) (5.44,2.09) (5.76,1.97) (6.08,1.88) (6.40,1.83) (6.72,1.81) (7.04,1.81) (7.36,1.83) (7.68,1.85) (8.00,1.87) (8.32,1.89) (8.64,1.90) (8.96,1.90) (9.28,1.87) (9.60,1.82)};
+\draw[blue,thick,dashed] plot[smooth] coordinates {(0.00,5.60) (0.32,5.57) (0.64,5.50) (0.96,5.38) (1.28,5.22) (1.60,5.02) (1.92,4.78) (2.24,4.52) (2.56,4.24) (2.88,3.96) (3.20,3.68) (3.52,3.42) (3.84,3.17) (4.16,2.93) (4.48,2.71) (4.80,2.51) (5.12,2.32) (5.44,2.13) (5.76,1.94) (6.08,1.74) (6.40,1.53) (6.72,1.32) (7.04,1.10) (7.36,0.87) (7.68,0.63) (8.00,0.39) (8.32,0.15)};
+\draw[magenta,very thick] plot[smooth] coordinates {(0.00,5.60) (0.32,5.56) (0.64,5.44) (0.96,5.24) (1.28,4.96) (1.60,4.63) (1.92,4.23) (2.24,3.80) (2.56,3.34) (2.88,2.86) (3.20,2.40) (3.52,1.96) (3.84,1.56) (4.16,1.21) (4.48,0.94) (4.80,0.73) (5.12,0.58) (5.44,0.49) (5.76,0.46) (6.08,0.46) (6.40,0.48) (6.72,0.52) (7.04,0.56) (7.36,0.60) (7.68,0.62) (8.00,0.62) (8.32,0.60) (8.64,0.55) (8.96,0.47) (9.28,0.36) (9.60,0.21)};
+\draw[magenta,thick,dashed] plot[smooth] coordinates {(0.00,5.60) (0.32,5.58) (0.64,5.53) (0.96,5.45) (1.28,5.33) (1.60,5.18) (1.92,5.01) (2.24,4.81) (2.56,4.58) (2.88,4.35) (3.20,4.09) (3.52,3.84) (3.84,3.58) (4.16,3.32) (4.48,3.08) (4.80,2.85) (5.12,2.63) (5.44,2.44) (5.76,2.27) (6.08,2.13) (6.40,2.00) (6.72,1.90) (7.04,1.81) (7.36,1.72) (7.68,1.65) (8.00,1.58) (8.32,1.51) (8.64,1.43) (8.96,1.35) (9.28,1.26) (9.60,1.15)};
+\draw[blue,very thick] (5.6,5.3)--(6.2,5.3);\draw[blue,thick,dashed] (5.6,4.85)--(6.2,4.85);
+\draw[magenta,very thick] (5.6,4.4)--(6.2,4.4);\draw[magenta,thick,dashed] (5.6,3.95)--(6.2,3.95);
+\node[right] at (6.3,5.3) {\small model 1, axis};\node[right] at (6.3,4.85) {\small model 1, plane};
+\node[right] at (6.3,4.4) {\small model 2, axis};\node[right] at (6.3,3.95) {\small model 2, plane};
+\end{tikzpicture}
+
+{\small The echo of a single crystal, with the field along the axis, or in the plane.}
+\end{center}
+
+For $2\tau=1$ ms the first model gives almost the same signal in the 2 directions, $0.23$ and $0.21$, while the second one gives $0.07$ and $0.29$. So by turning the crystal, and by looking at the echo at 1 ms, one can decide between the 2 models. A common damping does not matter, because we can use the quotient of the 2 signals, which is $1.09$ and $0.25$. As far as we know, such an experiment was not done.
+
+More generally, one can ask if the echo of a single crystal determines all the couplings. In principle this is so, as shown by the following result, coming from the fact that the zeros of the echo, as a function of a complex time, are explicit:
+
+\begin{theorem}
+Assume that the crystal, $B>0$ and $0<c<1/2$ are known, and that $\sum_jJ(r_j)^2<\infty$. Then the echo, known on an interval of time, and for an open set of directions of the field, determines the coupling $J(r)$ at any distance $r$ of the crystal.
+\end{theorem}
+
+\begin{proof}
+For a field of direction $u$ we have $f_j(u)=J(r_j)+B_j(1-3<u,u_j>^2)$, with $B_j=B(a/r_j)^3$, and with $u_j$ being the direction of the atom $j$. Since $\sum_jf_j(u)^2<\infty$, with $t=2\tau$ the product in Theorem 4.1 defines an analytic function of $t\in\mathbb C$, whose zeros are those of the factors. These are the solutions of $\cos(\pi f_jt)=-(1-c)/c$, namely
+$$t=\frac{2k+1\pm i\alpha}{|f_j(u)|}\quad,\quad\alpha=\frac{1}{\pi}\cosh^{-1}\left(\frac{1-c}{c}\right)>0$$
+with $k\in\mathbb Z$, so the zeros determine the numbers $|f_j(u)|\neq0$, with their multiplicities. Assume now that $J'$ gives the same echo, with numbers $f'_k$. Around a direction where $f_j\neq0$ only finitely many of the $f'_k$ can be equal to $\pm f_j$, because $f'_k\to0$ uniformly, so one of the equalities $f_j=\pm f'_k$ holds on an open set, and then everywhere, by analyticity. The quadratic part of $f_j$ has eigenvalues $B_j,B_j,-2B_j$, so the sign must be $+$, and $B_j=B_k$, so $r_j=r_k$. By taking the average over $u$ we obtain $J(r_j)=J'(r_j)$.
+\end{proof}
+
+With real data, which are known only up to errors, this is of course not a practical method, and the experiment at 1 ms is what we suggest. The other way of deciding is a computation:
+
+\begin{question}
+What are the couplings in cadmium, computed from the true electronic structure?
+\end{question}
+
+Such computations were done for silver, see \cite{olo}. In what follows we will use the first model, which has a physical origin, and we will come back to the second model in section 9. We should mention that the length $\mu$ is not well determined, because it becomes 15 \AA\ when the product is taken over more distant neighbors, and that the experiment was done with an alloy containing some manganese, while we will be interested in the pure metal. But the values of $J_1,J_2$, which are the most important ones, do not change much.
+
+\section{The line of the rotated samples}
+
+There is a second experiment, by Andrew, Hinshaw and Tiffen \cite{aht}, described in detail in the thesis of Tiffen \cite{tif}. When a powder is rotated quickly, around an axis making the angle $\cos^{-1}(1/\sqrt{3})$ with the field, the anisotropic forces are averaged to 0, and what remains are the couplings $J_{ij}$. The remaining widths, at half height, were found to be $750\pm80$ Hz for the isotope 111, and $800\pm100$ Hz for the isotope 113, at room temperature.
+
+A problem pointed out in \cite{tif} is that at room temperature the lifetime of the spins is short, namely $1.65$ and $1.40$ milliseconds, so of the same order as $1/J$. The thesis ends with the remark that finding the couplings requires a detailed understanding of this effect. For the couplings between the 2 isotopes this can be done exactly. The basic computation, for a single neighbor, goes back to Anderson \cite{and}:
+
+\begin{theorem}
+Consider a spin whose own signal decays as $e^{-t/T_0}$, coupled via $J_jS_0^zS_j^z$ to the spins of another isotope, which occupy each place with probability $c$, and whose signs jump at random, independently of each other and of the past, with rate $1/2T_1$. The signal is then
+$$G(t)=e^{-t/T_0}\prod_j\left(1-c+c\varphi_j(t)\right)$$
+with the functions $\varphi_j$ being given by the formula
+$$\varphi_j(t)=e^{-t/2T_1}\left(\cosh\omega_jt+\frac{\sinh\omega_jt}{2T_1\omega_j}\right)\quad,\quad\omega_j=\sqrt{\frac{1}{4T_1^2}-\pi^2J_j^2}$$
+where $\omega_j$ can be imaginary, and with $\varphi_j(t)=e^{-t/2T_1}(1+t/2T_1)$ when $\omega_j=0$.
+\end{theorem}
+
+\begin{proof}
+As in the previous section, the average over the places of the spins gives the product. So, we can assume that we have a single neighbor, with sign $s(t)=\pm1$. The frequency of our spin is then $Js(t)/2$, and the signal is the average $x$ of $e^{i\theta}$, with $\theta'=\pi Js$. Let $y$ be the average of $se^{i\theta}$. Since $s$ jumps with rate $1/2T_1$, and $s^2=1$, we have:
+$$x'=i\pi Jy\quad,\quad y'=i\pi Jx-\frac{y}{T_1}$$
+
+Thus $x''+x'/T_1+\pi^2J^2x=0$, with $x(0)=1$ and $x'(0)=0$, and the solution is the function in the statement.
+\end{proof}
+
+When $T_1$ is long $\varphi_j$ becomes $\cos(\pi J_jt)$, and the line splits into 2 lines. When $T_1$ is short we have $\varphi_j(t)\simeq e^{-\pi^2J_j^2T_1t}$, so the other spin turns so quickly that it is no longer seen. We are here in the middle, with $1/4T_1^2$ being smaller than $\pi^2J_j^2$ for the first 18 neighbors, and bigger for the other ones.
+
+The relaxation comes from the electrons, and is the same in all directions, so we take $T_0$ equal to the lifetime of the spin. The program {\tt line.py} computes the line, by Fourier transform of $G$, with the results below, in the column called formula. The factor $1.046$ for the coupling between different isotopes is included. The couplings at room temperature can be bigger than those at 4 K, where the echo was measured. Indeed, the number $1/T_1T$, which is the square of a hyperfine coupling, times the square of a density of states, increases by a factor of $1.3$, from the values in \cite{ade} and \cite{tif}, and the couplings $J$ are proportional to the square of the hyperfine coupling, and to one density. So we expect an increase of $J$ by a factor between 1 and $1.3$.
+
+There is still the question of the couplings between the spins of the same isotope. They commute with the total spin of this isotope, so they do not change the second moment of the line, but they do change the higher moments. Indeed, by exchanging the spins having different neighbors, they average the frequencies, and the line becomes narrower. There is no exact formula for this, but we can solve the equation of motion of small samples, with random places and random jumps. The program {\tt spinning.c} does this, with the same random numbers with and without these couplings, and we add the difference to the exact formula. We used a periodic box of 36 atoms, with about 9 spins. In such a small box some of the far neighbors are counted at the same place, so the last column below is only an estimate. The widths are in Hz, for the isotopes 111 and 113:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+couplings&formula&small box, all the couplings\\
+\hline
+from \cite{ade}, multiplied by 1.3&690, 774&608, 702\\
+\hline
+first model, multiplied by 1.2&760, 828&622, 694\\
+\hline
+first model, multiplied by 1.3&818, 888&666, 740\\
+\hline
+second model, multiplied by 1.2&778, 848&574, 638\\
+\hline
+measured \cite{tif}&\multicolumn{2}{c|}{$750\pm80$, $800\pm100$}\\
+\hline
+\end{tabular}
+\end{center}
+
+Thus the couplings found from the echo give the good order of magnitude for this second experiment, with widths which are smaller than the measured ones by 1 or 2 times the errors. The agreement is not perfect, the box is small, and this experiment does not decide between the models. In order to see the effect of the lifetimes, here is the line of the isotope 111, given by the above theorem, for the first model with couplings multiplied by $1.2$, with the true lifetimes, and with very long ones, 20 milliseconds or more:
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\draw[->] (-4.4,0)--(4.6,0) node[right] {\small kHz};
+\foreach \x/\l in {-3.3/-1,-1.65/-.5,0/0,1.65/.5,3.3/1} \draw (\x,.06)--(\x,-.06) node[below] {\small $\l$};
+\draw[brown,thick,dashed] plot coordinates {(-3.96,0.03) (-3.80,0.03) (-3.63,0.04) (-3.46,0.06) (-3.30,0.08) (-3.14,0.11) (-2.97,0.16) (-2.81,0.20) (-2.64,0.26) (-2.47,0.33) (-2.31,0.43) (-2.15,0.58) (-1.98,0.74) (-1.81,0.89) (-1.65,1.04) (-1.48,1.24) (-1.32,1.53) (-1.16,1.89) (-0.99,2.21) (-0.82,2.42) (-0.66,2.53) (-0.50,2.70) (-0.33,3.00) (-0.17,3.35) (0.00,3.50) (0.17,3.35) (0.33,3.00) (0.50,2.70) (0.66,2.53) (0.82,2.42) (0.99,2.21) (1.16,1.89) (1.32,1.53) (1.48,1.24) (1.65,1.04) (1.81,0.89) (1.98,0.74) (2.15,0.58) (2.31,0.43) (2.47,0.33) (2.64,0.26) (2.81,0.20) (2.97,0.16) (3.14,0.11) (3.30,0.08) (3.46,0.06) (3.63,0.04) (3.80,0.03) (3.96,0.03)};
+\draw[magenta,very thick] plot[smooth] coordinates {(-3.96,0.12) (-3.80,0.14) (-3.63,0.16) (-3.46,0.18) (-3.30,0.22) (-3.14,0.25) (-2.97,0.30) (-2.81,0.36) (-2.64,0.43) (-2.47,0.51) (-2.31,0.61) (-2.15,0.73) (-1.98,0.87) (-1.81,1.03) (-1.65,1.21) (-1.48,1.42) (-1.32,1.65) (-1.16,1.92) (-0.99,2.19) (-0.82,2.44) (-0.66,2.67) (-0.50,2.90) (-0.33,3.16) (-0.17,3.40) (0.00,3.50) (0.17,3.40) (0.33,3.16) (0.50,2.90) (0.66,2.67) (0.82,2.44) (0.99,2.19) (1.16,1.92) (1.32,1.65) (1.48,1.42) (1.65,1.21) (1.81,1.03) (1.98,0.87) (2.15,0.73) (2.31,0.61) (2.47,0.51) (2.64,0.43) (2.81,0.36) (2.97,0.30) (3.14,0.25) (3.30,0.22) (3.46,0.18) (3.63,0.16) (3.80,0.14) (3.96,0.12)};
+\end{tikzpicture}
+
+{\small The line of $^{111}$Cd, with the true lifetimes (magenta), and with very long lifetimes (dashed).}
+\end{center}
+
+The widths of the 2 curves are almost the same, although the lifetime $T_0$ alone gives a width of $1/\pi T_0=193$ Hz, which was subtracted in \cite{tif} from the measured one. The explanation is that the 2 lifetimes have opposite effects. The first one makes the line broader, while the second one weakens the couplings, and this makes the line narrower. So a simple subtraction is not justified, which is an answer to the question in \cite{tif}, for this model of the relaxation.
+
+\section{Entropy, by counting clusters}
+
+We discuss now the spins at very low temperature, but above the order. We use $k_B=1$, and we compute the free energy of a big sample, averaged over the places of the spins, and divided by the number $N$ of atoms. We denote by $<\,>$ this average over the places. We define the numbers $\kappa_n$ by the following expansion, at high temperature:
+$$\frac{<\ln Z>}{N}=p\ln2+\sum_{n\geq2}\frac{(-1)^n\kappa_n}{n!\,T^n}$$
+
+As in \cite{tcs}, the entropy is obtained by multiplying the term of order $n$ by $1-n$. We have:
+
+\begin{theorem}
+The numbers $\kappa_n$ are polynomials in $p$, of degree at most $n$, and divisible by $p^2$. With only the couplings $J_1,J_2$ we have
+$$\kappa_2=\frac{9}{16}\,p^2(J_1^2+J_2^2)$$
+$$\kappa_3=-\frac{9}{32}\,p^2(J_1^3+J_2^3)+\frac{9}{16}\,p^3(J_1^3+3J_1J_2^2)$$
+and with all the forces, for the first model, we have $\kappa_2\simeq768\,p^2$ and $\kappa_3\simeq3142\,p^2-26000\,p^3$, with the unit being the nanokelvin, at the power $2$ and $3$.
+\end{theorem}
+
+\begin{proof}
+By expanding the exponential, $\kappa_n$ is $1/N$ times the sum, over the sequences of $n$ pairs of atoms, of the joint cumulants of the corresponding energies $H_{ij}$, for the normalized trace. Such a cumulant vanishes when the pairs do not form a connected graph, and also when an atom appears in only one pair, because the spins have trace 0. Thus the atoms which appear are at least 2, and at most $n$, since each one appears at least twice. If there are $k$ of them, the average over the places of the spins multiplies the cumulant by $p^k$, which gives the first assertion.
+
+At order 2 a pair with coupling $J$ gives $3J^2/16$, and there are 3 pairs of each type per atom, which gives $\kappa_2$. At order 3 a pair gives $-3J^3/32$, and a triangle gives $9JJ'J''/32$. In the crystal, as seen in the picture in section 2, there are 2 triangles per atom with all the sides in a plane, and 6 triangles with one side in a plane, which gives $\kappa_3$. With all the forces, the contributions of the pairs and triangles are computed in the same way, with $3\times3$ matrices instead of numbers, as in \cite{tcs}, and the programs {\tt sums.py} and {\tt tri.py} compute the corresponding sums, up to distances of 27 \AA\ for the triangles.
+\end{proof}
+
+The dependence on $p$, and the role of the graphs, were understood by Rushbrooke \cite{rus}, for the diluted magnets with couplings between neighbors. With the magnetic forces there is one more thing to be checked. These decay as $r^{-3}$, and in dimension 3 the sum of $r^{-3}$ over the crystal is infinite. However, we have the following result:
+
+\begin{theorem}
+Assume that the couplings are bounded by a constant times $r^{-3}$. Then for any $n$ the sum defining $\kappa_n$ is absolutely convergent, provided that the terms containing the same pairs of atoms, with the same multiplicities, are grouped together.
+\end{theorem}
+
+\begin{proof}
+A group of terms corresponds to a connected graph with $n$ edges, which can be multiple. Assume that an edge $(ij)$ is simple, and that by removing it the graph is cut into 2 parts. The derivative of $\ln Z$ with respect to the coupling of this edge, taken at 0, is up to a factor the average of a product of a component of $S_i$ and a component of $S_j$. This is the product of the averages over the 2 parts, which vanish, because the energy does not change when reversing all the spins of a part. So this graph does not contribute.
+
+In the remaining graphs no edge cuts the graph into 2 parts. Let us choose at random a spanning tree $\mathcal T$, uniformly, and let $a_e$ be the probability for the edge $e$ to belong to $\mathcal T$. Then $0<a_e<1$, and with $K_e$ being the bounds for the couplings we have:
+$$\prod_eK_e=\prod_{\mathcal T}\left(\prod_{e\in\mathcal T}K_e^{1/a_e}\right)^{P(\mathcal T)}$$
+
+By the H\"older inequality, the sum of these products over the positions of the vertices, with one of them being fixed, is bounded by a product of powers of similar sums, for the trees. But for a tree we can sum over the vertices one by one, starting from the ends, and each sum is finite, because $K_e^{1/a_e}$ decays as $r^{-3/a_e}$, with $3/a_e>3$. Since there are finitely many graphs with $n$ edges, and the traces over the spins are bounded, this gives the result.
+\end{proof}
+
+For the couplings of type $J_{ij}S_iS_j$, the vanishing of the first type of graphs was known, see \cite{pbm}. The above result is for a given $n$, and says nothing about the convergence of the series in $1/T$.
+
+We computed the polynomials $\kappa_n$ up to order 7, for the couplings $J_1,J_2$, and up to order 5 with $J_3$ added, by counting the connected sets of bonds, with the program {\tt count.cpp}. At order 7 there are about 209 million such sets, up to translations and to the choice of a bond, but only 131 different graphs appear, up to order 7. The results are in the files {\tt series2.txt} and {\tt series3.txt}, along with the similar expansion for the susceptibility. For instance:
+\begin{align*}
+\kappa_4=&-\frac{9}{128}\,p^2(J_1^4+J_2^4)-\frac{9}{32}\,p^3\left(7J_1^4+14J_1^2J_2^2+4J_1J_2^3+5J_2^4\right)\\
+&+\frac{27}{32}\,p^4\left(J_1^4+9J_1^2J_2^2+J_2^4\right)
+\end{align*}
+
+As a first application, we can relate the temperature to what is measured in practice. As explained in \cite{tcs}, one starts with a big field, where the spins are independent, with polarization $P$, and with a known entropy. Then the field is slowly removed, at constant entropy, and the question is which temperature is obtained. The formula from \cite{tcs} applies, with $\kappa_n/p$ instead of $\kappa_n$, because $S/p$ is the entropy per spin, and gives:
+
+\begin{proposition}
+At high temperature the polarization $P$ and the temperature $T$, in nanokelvins, are related by the following formulas, for natural cadmium, and for $p=1$,
+$$\frac{1}{P}\simeq0.072\,T-0.10\quad,\quad\frac{1}{P}\simeq0.036\,T-0.36$$
+with the next terms being of order $1/T$.
+\end{proposition}
+
+\begin{proof}
+The entropy of a free spin with polarization $P$ is $\ln2-\frac{P^2}{2}+O(P^4)$. With $k_n=\kappa_n/p$, this must be equal to $\ln2-\frac{k_2}{2T^2}+\frac{k_3}{3T^3}+O(T^{-4})$. We obtain
+$$P=\frac{\sqrt{k_2}}{T}\left(1-\frac{k_3}{3k_2T}+O\left(\frac{1}{T^2}\right)\right)$$
+and so $1/P=T/\sqrt{k_2}+k_3/(3k_2^{3/2})+O(1/T)$. With the numbers in the theorem, this gives the result.
+\end{proof}
+
+For silver at $T>0$ the constant term is $+0.49$, see \cite{tcs}. Here it is negative, because the nuclei want to be parallel, and in this respect cadmium looks like silver at negative temperatures.
+
+For lower temperatures there is a better method. The expansion in $1/T$ is not good for the pairs of spins which are far from the other ones, but such pairs can be treated exactly. More generally, we have:
+
+\begin{theorem}
+The average free energy per atom can be written as
+$$\frac{<\ln Z>}{N}=\sum_{k\geq1}p^k\,\Phi_k(T)$$
+as a formal series in $p$, with $\Phi_k(T)$ being a sum over the clusters $C$ of $k$ atoms, up to translations, divided by $2$, of the numbers $W(C)$ given by
+$$W(C)=\ln Z(C)-\sum_{C'\subset C,\,C'\neq C}W(C')$$
+and with $W(C)=0$ when $C$ is not connected by the couplings.
+\end{theorem}
+
+\begin{proof}
+The definition of $W$ gives $\ln Z(C)=\sum_{C'\subset C}W(C')$ for any set of atoms $C$. By taking as $C$ the set of all the spins of the sample, and by averaging, each $C'$ contributes with $p^{|C'|}W(C')$, because all its atoms must have a spin. This gives the first formula, with the division by 2 coming from the fact that there are 2 atoms for each translation of the crystal. If $C$ is a union of 2 parts without couplings between them, then $\ln Z(C)$ is the sum of those of the parts, and by recurrence $W(C)=0$.
+\end{proof}
+
+For the magnetic forces the sum defining $\Phi_k(T)$ has infinitely many terms, but it is absolutely convergent. Indeed, $W(C)$ can be further decomposed according to the bonds which are used. Each bond which is used gives a factor $K_e$, and a bond which cuts the graph into 2 parts gives $K_e^2$, because the first derivative vanishes, as in the proof of Theorem 6.2. By counting such bonds twice we obtain the graphs from there, and the same argument applies.
+
+This is the usual linked cluster expansion \cite{rbs}, with the disorder giving the powers of $p$, as in \cite{rus}, \cite{tsi}. For instance the pairs with coupling $J$ contribute with $\ln[(3e^{-J/4T}+e^{3J/4T})/4]$. For the couplings $J_1,J_2$, the program {\tt clusters.py} finds all the clusters of up to 7 atoms. There are 1, 6, 50, 475, 4882, 52859 and 593784 of them per atom, for $k=1,\ldots,7$, giving 3781 different graphs in total, when the 2 types of bonds are distinguished. The matrices have size at most $2^7$, so everything is quickly computed. The orders 6 and 7 agree up to $0.002$ for $T\geq13$ nK.
+
+With all the forces there are too many clusters. By adding to the above results the exact contribution of the pairs, and that of the triangles at order 3, we obtain a good result at high temperature, but not below 30 nK, where the next terms are important. So we use another method. The program {\tt typical.c} takes random samples in a periodic box, with $n$ spins, and computes their entropy with all the forces, by applying the matrix $H$, of size $2^n$, to random vectors, with the method of Lanczos, see \cite{jpr}. From this we subtract the contribution of the pairs of the box, and that of the triangles at order 3, and we add the contributions of the same type for the infinite crystal, which can be computed exactly. By interpolating between the values of $n$, we obtain for $p=1/4$ the following values of $S/(p\ln2)$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$T$ (nK)&10&12&14&16&20&25&30&50&100\\
+\hline
+54 atoms, $n=14,15$&0.47&0.57&0.63&0.69&0.76&0.83&0.87&0.95&0.99\\
+\hline
+64 atoms, $n=16,17$&0.39&0.51&0.60&0.66&0.75&0.82&0.87&0.95&0.99\\
+\hline
+80 atoms, $n=21$&0.46&0.56&0.63&0.68&0.76&0.83&0.87&0.95&0.99\\
+\hline
+\end{tabular}
+\end{center}
+
+The passage from the box to the infinite crystal can be done in another way, by using the exact contribution of the clusters of 3 atoms, instead of the triangles at order 3. The program {\tt triples.py} does this, with the following results:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$T$ (nK)&10&12&14&16&20&25&30&50&100\\
+\hline
+54 atoms&0.68&0.68&0.70&0.73&0.78&0.84&0.87&0.95&0.99\\
+\hline
+64 atoms&0.60&0.63&0.67&0.71&0.77&0.83&0.87&0.95&0.99\\
+\hline
+80 atoms&0.59&0.63&0.67&0.71&0.77&0.83&0.87&0.95&0.99\\
+\hline
+\end{tabular}
+\end{center}
+
+The 2 methods agree up to $0.01$ for $T\geq25$ nK, and up to $0.03$ at $20$ nK. At $16$ nK the difference goes up to $0.05$, and at lower temperatures none of the 2 methods can be trusted, because the clusters of 4 atoms or more, outside the box, are missing in both cases. Here is the corresponding picture, for $T\geq16$ nK, with the average of the 6 lines, and with the result for the couplings $J_1,J_2$ only:
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\draw[->] (0,0)--(10.6,0) node[right] {$T$};\draw[->] (0,0)--(0,4.6) node[right] {$S/(p\ln2)$};
+\foreach \x in {20,40,60,80,100,120} \draw ({\x/12},.06)--({\x/12},-.06) node[below] {\small $\x$};
+\foreach \y/\l in {1/.25,2/.5,3/.75,4/1} \draw (.06,\y)--(-.06,\y) node[left] {\small $\l$};
+\draw[gray,dashed] (0,4)--(10.3,4);
+\draw[blue,thick,dashed] plot[smooth] coordinates {(0.67,2.54) (1.00,2.92) (1.33,3.20) (1.67,3.39) (2.00,3.53) (2.33,3.63) (2.67,3.71) (3.00,3.76) (3.33,3.80) (3.67,3.83) (4.00,3.86) (4.33,3.88) (4.67,3.89) (5.00,3.91) (5.67,3.92) (6.33,3.94) (7.00,3.95) (7.67,3.96) (8.33,3.96) (9.00,3.97) (10.00,3.98)};
+\draw[magenta,very thick] plot[smooth] coordinates {(1.33,2.78) (1.50,2.94) (1.67,3.07) (2.08,3.32) (2.50,3.48) (3.33,3.68) (4.17,3.79) (5.83,3.89) (8.33,3.94) (10.00,3.96)};
+\node[blue] at (.6,3.45) {\small $J_1,J_2$};\node[magenta] at (2.95,2.75) {\small all forces};
+\end{tikzpicture}
+
+{\small The entropy of the spins of natural cadmium, with the temperature in nanokelvins.}
+\end{center}
+
+Observe the importance of the far couplings and of the magnetic forces. They increase $\kappa_2$ by 57\%, for any value of $p$. This will be important in section 9.
+
+\section{Order, percolation and permutations}
+
+We discuss now the order at low temperature, first with couplings coming only from the electrons, and all of them ferromagnetic, $J_{ij}\leq0$. We will use the method of random permutations, as in \cite{lch}, \cite{tot}. The exchange of 2 spins is $P_{ij}=2S_iS_j+\frac{1}{2}$, so the energy is, up to an additive constant:
+$$H=-\sum_{(ij)}\frac{|J_{ij}|}{2}\,P_{ij}$$
+
+By expanding $e^{-H/T}$ we obtain products of exchanges, and the trace of such a product is $2^{c(\sigma)}$, with $\sigma$ being the resulting permutation of the spins, and $c(\sigma)$ being its number of cycles. Thus, let us perform each exchange $(ij)$ at the times of a Poisson process of intensity $|J_{ij}|/2$, during a time $1/T$. If we denote by $\mathbb P$ the resulting probability, modified by the weight $2^{c(\sigma)}$, then the correlation of 2 spins is the probability of being in the same cycle:
+$$<\sigma_x^z\sigma_y^z>=\mathbb P(x\sim y)$$
+
+It is known that such models can be compared with percolation, see \cite{bue}, \cite{bjd}. We can do better, by using the random cluster model of Fortuin and Kasteleyn \cite{fka}. With $Q$ states, and with couplings $|J_{ij}|$, this is the model where a set $A$ of open bonds has weight
+$$Q^{k(A)}\prod_{(ij)\in A}v_{ij}\quad,\quad v_{ij}=e^{|J_{ij}|/T}-1$$
+with $k(A)$ being the number of connected components. At $Q=1$ the bonds are independent, and are open with probability $1-e^{-|J_{ij}|/T}$. At $Q=2,3,4,\ldots$ this model describes the Potts model, where the spins take $Q$ values, and where 2 equal neighbors have energy $-|J_{ij}|$. We have:
+
+\begin{theorem}
+Assume $J_{ij}\leq0$, with no magnetic forces. For any places of the spins, we have
+$$0\leq\,<\sigma_x^z\sigma_y^z>\,\leq P_4(x\leftrightarrow y)\leq P_1(x\leftrightarrow y)$$
+with $P_Q(x\leftrightarrow y)$ being the probability for $x,y$ to be connected, in the random cluster model with $Q$ states, on the occupied atoms, with the same couplings.
+\end{theorem}
+
+\begin{proof}
+Let us call open the bonds on which at least one exchange was performed. If $x,y$ are in the same cycle, then they are connected by open bonds. We must compare the set of open bonds with the random cluster model. Fix a bond $(ij)$, and all the exchanges on the other bonds. Let us add $n$ exchanges on this bond, at some given times. Each of them changes the number of cycles by $\pm1$, so multiplies the weight by $2$ or $1/2$. Moreover, if $i,j$ are not connected by the other open bonds, the first exchange that we add must join 2 cycles, so it gives $1/2$. Thus, with $s=|J_{ij}|/2T$, the probability for our bond to be open, divided by the probability to be closed, is in this case at most
+$$\sum_{n\geq1}\frac{s^n}{n!}\cdot\frac{2^{n-1}}{2}=\frac{e^{2s}-1}{4}=\frac{v_{ij}}{4}$$
+and when $i,j$ are connected by the other open bonds, it is at most $\sum_{n\geq1}(2s)^n/n!=v_{ij}$. But these 2 numbers are exactly the corresponding ratios for the random cluster model with 4 states. In this latter model the ratios increase when opening other bonds. So, by updating the bonds one by one, in the 2 models at the same time, the open bonds of the first model stay among those of the second one, see \cite{gri}. This gives the first inequality, and the second one is proved in the same way, by using $v_{ij}/4\leq v_{ij}$.
+\end{proof}
+
+In terms of the Potts model $P_4(x\leftrightarrow y)=(4P(s_x=s_y)-1)/3$, with $s_x,s_y$ being the values of the 2 Potts spins. The number 4 appears because an exchange which joins 2 cycles costs a factor of $1/2$, while one that cuts a cycle gains a factor of 2. This number is optimal. Indeed, for a single pair of spins, with $v=e^{|J|/T}-1$, we have
+$$<\sigma_x^z\sigma_y^z>=\frac{v}{4+3v}\quad,\quad P_Q(x\leftrightarrow y)=\frac{v}{Q+v}$$
+and for $Q>4$ the first number is bigger, when $v$ is small.
+
+In order to talk about magnetization, we need a small magnetic field. For the Potts model we give the sign $+$ to 2 of the 4 states, and the sign $-$ to the other 2 states, and we denote by $\varepsilon_x=\pm1$ the sign of the state at $x$. We have then:
+
+\begin{theorem}
+In a field giving the energies $-h\sum_x\sigma_x^z$ and $-h\sum_x\varepsilon_x$, with $h\geq0$, we have
+$$0\leq\,<\sigma_x^z>\,\leq\,<\varepsilon_x>_{\rm Potts}$$
+for any places of the spins, with couplings $J_{ij}\leq0$, and with no magnetic forces.
+\end{theorem}
+
+\begin{proof}
+Let $b=h/T$. In a field a cycle of length $l$ has weight $2\cosh(bl)$, instead of 2, and the average of $\sigma_x^z$ is $\tanh(bl)$, for $x$ in this cycle. In the Potts model we can sum over the 4 states on each cluster, so the set $A$ of open bonds has weight
+$$\prod_{(ij)\in A}v_{ij}\prod_C4\cosh(b|C|)$$
+with $C$ being the connected components, and the average of $\varepsilon_x$ is that of $\tanh(b|C_x|)$, with $C_x$ being the component of $x$. When joining 2 cycles of lengths $k,l$, belonging to different components, of sizes $m\geq k$ and $n\geq l$, the weight is multiplied by
+$$\frac{2\cosh(b(k+l))}{4\cosh(bk)\cosh(bl)}=\frac{1+\tanh(bk)\tanh(bl)}{2}\leq\frac{1+\tanh(bm)\tanh(bn)}{2}$$
+and any other exchange multiplies the weight by at most 2. So, by using the notations from the previous proof, the ratio of the probabilities for our bond is at most $v_{ij}(1+\tanh(bm)\tanh(bn))/4$ when $i,j$ are not connected by the other open bonds, and at most $v_{ij}$ when they are. These are the ratios for the Potts model, and they increase when opening other bonds. Thus the open bonds can be compared as before, and since a cycle is contained in a component, we have $\tanh(bl)\leq\tanh(b|C_x|)$, which gives the result.
+\end{proof}
+
+By averaging over the places, then by taking big samples, and finally $h\to0$, we conclude that the ordering temperature of the quantum spins is at most that of the Potts model with 4 states, on the same random places. The program {\tt pottsfield.py} tests the above inequality on small graphs. Here are now some explicit consequences:
+
+\begin{theorem}
+With the couplings $J_1,J_2\leq0$ only, the following happen:
+\begin{enumerate}
+\item There is no order at any $T>0$, when $p<p_c$.
+
+\item There is no order when $p\rho<1$, with $\rho$ being the biggest eigenvalue of the matrix $\begin{pmatrix}5a&6b\\6a&5b\end{pmatrix}$, where $a=\tanh(|J_1|/2T)$ and $b=\tanh(|J_2|/2T)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The ratios found above are at most $v_{ij}/2$ when $i,j$ are not connected, and at most $v_{ij}$ when they are, for any $h$. So our open bonds are contained in those of the random cluster model with 2 states, at $h=0$, and also in those of the model with independent bonds, and the magnetization is at most the average of $\tanh(h|C_x|/T)$, for the clusters of any of these models. When these clusters are finite this goes to 0 with $h$, and (1) follows.
+
+Regarding (2), the random cluster model with 2 states describes the Ising model with couplings $|J_{ij}|/2$, and its probabilities of connection are the correlations of this model. By \cite{fis} such a correlation is at most the sum over the simple paths from $x$ to $y$ of the products of the numbers $\tanh(|J_{ij}|/2T)$. When averaging over the places of the spins each new atom of the path gives a factor $p$, and by allowing then all the paths which do not turn back immediately, the mean size of the clusters is at most a sum of powers of $p$ times the matrix in the statement. This is finite for $p\rho<1$, which gives the result.
+\end{proof}
+
+The relation between the critical concentration of the ferromagnets and percolation goes back to \cite{ehm}, where it was explained by using series.
+
+As an illustration, consider a single plane, meaning $J_2=0$. Since $1/4<1/2$, there is no order in natural cadmium, for this simple reason. In fact, everything can be computed at low temperature, in terms of the islands:
+
+\begin{proposition}
+Assume that $J_{ij}\leq0$, and that all the clusters of spins, connected by the couplings, are finite, with finite mean size. In the $T\to0$ limit the susceptibility per spin, divided by that of free spins, and the entropy per spin, are given by
+$$\chi=\frac{\bar{n}+2}{3}\quad,\quad S=\left<\frac{\ln(n+1)}{n}\right>$$
+with $n$ being the size of the cluster of a random spin, and with $\bar{n}$ being its average.
+\end{proposition}
+
+\begin{proof}
+For a connected cluster of $n$ spins the states of minimal energy are the symmetric ones, forming the representation of spin $n/2$, of dimension $n+1$. So the entropy is $\ln(n+1)$, which must be divided by $n$, for each of the $n$ spins. The average of $(2S^z)^2$ over this representation is $\frac{4}{3}\cdot\frac{n}{2}(\frac{n}{2}+1)=n(n+2)/3$, and by dividing again by $n$, which is the value for free spins, we obtain the formula of $\chi$.
+\end{proof}
+
+For the islands in a plane, with $p=1/4$, this gives $\chi=2.5$, and an entropy of $0.61\ln2$, so most of the disorder remains. In the whole crystal the infinite cluster has no entropy, and by the same formula the finite clusters leave $0.07\ln2$, which can only be removed by the far couplings.
+
+What is now the true ordering temperature, with the couplings $J_1,J_2$? Since the weights $2^{c(\sigma)}$ are positive, the random permutations can be simulated on a computer, without any approximation. Our program {\tt order.c} does this, by alternating the choice of the exchanges, at given spins, and the choice of the spins, which must be constant on each cycle. The square of the magnetization is then given by the sum of the squares of the lengths of the cycles. We used samples of $L^3$ cells, with $L$ up to 16 for most values of $p$, and up to 20 for $p=0.25$, with $2p$ spins per cell on average, and with $J_2=0.9J_1$. The ordering temperature is the one where the square of the magnetization, multiplied by $L^{1.036}$, does not depend on the size $L$, as it should be for a 3-dimensional magnet of this type. For instance here are these numbers, multiplied by 1000, for $p=0.252$, with statistical errors of about 2 or 3\%. The curves for $L=10$ and $L=20$ cross at $T/|J_1|=0.075$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$T/|J_1|$&0.1&0.085&0.07\\
+\hline
+$L=10$&190&241&304\\
+\hline
+$L=20$&99&182&334\\
+\hline
+\end{tabular}
+\end{center}
+
+We computed also the ordering temperatures of the Potts model with 4 states on the same type of random atoms, with the program {\tt potts.c}. For $p<1$ we used the number $R$, which is the average of the power 4 of the magnetization, divided by the square of the average of its power 2, and which does not depend on $L$ at the ordering temperature, with $L$ up to 18. For $p=1$ the magnetization disappears suddenly, between $3.15$ and $3.25$, at $L=10$. By the above theorem these temperatures are upper bounds for those of the quantum spins, up to the errors of the simulation. In the last column the bound given by the independent bonds is better than the one given by $p\rho<1$, and is about $0.78$, as computed by {\tt bound.py}. We obtain the following results, for $T/|J_1|$, with the numbers coming from $p\rho=1$ being rounded up:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$p$&1&0.7&0.5&0.35&0.25\\
+\hline
+mean field&2.85&2.00&1.43&1.00&0.71\\
+\hline
+upper bound, from $p\rho<1$&5.21&3.64&2.59&1.79&1.25\\
+\hline
+Potts model, simulation&3.2&2.25&1.54&0.94&0.49\\
+\hline
+quantum spins, simulation&1.91&1.10&0.58&0.25&0.075\\
+\hline
+quantum spins, in nK&42&24&13&5.6&1.6\\
+\hline
+\end{tabular}
+\end{center}
+
+The last digits are not certain. For the quantum spins the last column was computed at $p=0.252$, and the uncertainty is there about 10\%. Here is the picture:
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,0)--(8.6,0) node[right] {$p$};\draw[->] (0,0)--(0,5.1) node[right] {$T/|J_1|$};
+\foreach \x/\l in {1.6/.2,3.2/.4,4.8/.6,6.4/.8,8/1} \draw (\x,.06)--(\x,-.06) node[below] {\small $\l$};
+\foreach \y in {1,2,3} \draw (.06,{1.4*\y})--(-.06,{1.4*\y}) node[left] {\small $\y$};
+\draw[brown,thick] (0,0)--(8,3.99);
+\draw[blue,thick,dashed] plot[smooth] coordinates {(1.594,0) (2,.69) (2.8,1.32) (4,2.16) (5.6,3.15) (8,4.48)};
+\foreach \p in {(2,.69),(2.8,1.32),(4,2.16),(5.6,3.15),(8,4.48)} \fill[blue] \p circle (.06);
+\draw[magenta,very thick] plot[smooth] coordinates {(1.594,0) (2.02,.105) (2.8,.35) (4,.81) (5.6,1.54) (8,2.67)};
+\foreach \p in {(2.02,.105),(2.8,.35),(4,.81),(5.6,1.54),(8,2.67)} \fill[magenta] \p circle (.07);
+\draw[gray,thick,densely dotted] (2,0)--(2,4.2);\node[gray] at (2,4.42) {\small natural};
+\node[brown] at (7.35,2.95) {\small mean field};\node[blue] at (5.2,3.55) {\small Potts};\node[magenta] at (7.1,.95) {\small quantum spins};
+\end{tikzpicture}
+
+{\small The ordering temperature with the couplings $J_1,J_2$, as function of the concentration.}
+\end{center}
+
+Thus natural cadmium is very different from the full crystal, with an ordering temperature which is 26 times smaller. Mean field theory, which sees only the average number of neighbors, is wrong by a factor of 10. Observe also that the bound given by the Potts model is quite close to the mean field value, and becomes smaller near the percolation threshold. 
+
+The existence of the order is for the moment only an experimental fact, on the computer. On the mathematical side, the methods from \cite{dls} do not apply to the quantum ferromagnets, but a proof of the order at low temperature was announced recently in \cite{oai}, for the nearest neighbors on the lattices $\mathbb Z^d$, with $d\geq3$, and for any spin, and then in \cite{oab}, for more general couplings on $\mathbb Z^3$. In order to compare with our situation, we will need the following simple fact:
+
+\begin{proposition}
+The atoms of the crystal can be labeled by the points of $\mathbb Z^3$, such that any $2$ neighbors in $\mathbb Z^3$ are at one of the $2$ distances corresponding to $J_1,J_2$.
+\end{proposition}
+
+\begin{proof}
+Let $a_1,a_2$ be vectors of length $a$ in the plane, making an angle of $60^\circ$. We associate to $(i,j,l)$ the atom of the plane number $l$ having horizontal coordinates $ia_1+ja_2$ when $l$ is even, and $ia_1+ja_2+(a_1+a_2)/3$ when $l$ is odd. When changing $i$ or $j$ by 1 we remain in the plane, and we move by $a$. When changing $l$ by 1 we move by $c/2$ vertically, and by $|a_1+a_2|/3=a/\sqrt{3}$ horizontally, and this gives a neighbor in the next plane.
+\end{proof}
+
+Thus our crystal is $\mathbb Z^3$, with some more bonds added, between points at bounded distance. Now the proof in \cite{oai} has 2 parts. The first one is about random permutations, and works in the same way on any graph having a bounded number of neighbors. The second one is about a diffusion among obstacles, and here the bonds of $\mathbb Z^3$ are enough, because by adding other bonds the energy of this diffusion can only increase. So, by following this proof, with a thicker boundary for the boxes, and by using the translations of the crystal, one can hope to prove the order for the full crystal, $p=1$, and for any $J_1,J_2<0$. We are left with the diluted case:
+
+\begin{question}
+Can one prove that there is order at low temperature, for $p_c<p<1$?
+\end{question}
+
+The empty places are obstacles for the diffusion. The obstacles in \cite{oai} come from the permutations themselves, and are rare at low temperature, so the case where $p$ is close to 1 looks accessible. However, the empty places are fixed, and in a big sample they always form some bad regions, so more work is needed. For natural cadmium, which is just above $p_c$, the question looks much more difficult.
+
+\section{Magnons and diffusion}
+
+At low temperature we can say more, with couplings $J_1,J_2<0$ only. Let $m$ be the magnetization, meaning the average of $S^z$, in the limit of big samples, and then of small fields. We have $m=1/2$ at $T=0$, and according to Bloch \cite{blo} what makes $m$ decrease are the magnons, or spin waves, whose energy is quadratic in the momentum, and this gives a term of type $T^{3/2}$. A proof of this was announced recently in \cite{oab}, for the ferromagnets on $\mathbb Z^3$ with couplings of finite range, depending only on the difference of the 2 points. In our crystal, of type $ABAB\ldots$, the bonds going to the next plane are not the same for the 2 types of planes, so this theorem does not apply directly. However, one can stack the same planes in another way, of type $ABCABC\ldots$, with the same distances and numbers of neighbors, and here we have:
+
+\begin{theorem}
+For the crystal with planes of type $ABCABC\ldots$, and with couplings $J_1,J_2<0$ as before, the magnetization satisfies
+$$\frac{1}{2}-m\simeq\frac{\zeta(3/2)}{2\sqrt{2}\,\pi^{3/2}}\cdot\frac{T^{3/2}}{(3|J_1|+|J_2|)\sqrt{|J_2|}}$$
+in the $T\to0$ limit. In particular, this does not depend on the distances $a,c$.
+\end{theorem}
+
+\begin{proof}
+With $a_1,a_2$ being as before, and with $a_3$ having horizontal part $(a_1+a_2)/3$ and vertical part $c/2$, the atoms are the points $ia_1+ja_2+la_3$, and the couplings depend only on the difference of such points. So the result in \cite{oab} applies, and gives
+$$\frac{1}{2}-m\simeq\frac{\zeta(3/2)V}{8\pi^{3/2}\sqrt{\det D}}\,T^{3/2}\quad,\quad D=\frac{1}{4}\sum_d|J_d|\,dd^t$$
+with $V$ being the volume per atom, and with the sum being over the vectors $d$ going to the 12 neighbors. By symmetry $D$ is diagonal. The neighbors in the plane contribute with $3a^2|J_1|/4$ to the 2 horizontal entries. The other 6 vectors have horizontal length $a/\sqrt{3}$, and vertical length $c/2$, so they contribute with $a^2|J_2|/4$ to the horizontal entries, and with $3c^2|J_2|/8$ to the vertical one. Thus
+$$\sqrt{\det D}=\frac{a^2(3|J_1|+|J_2|)}{4}\cdot c\sqrt{\frac{3|J_2|}{8}}$$
+and with $V=\sqrt{3}a^2c/4$ we obtain the formula in the statement.
+\end{proof}
+
+For our crystal, of type $ABAB\ldots$, the interactions between the magnons are not covered by \cite{oab}. But the magnons themselves are the same. Indeed, when a single spin is reversed, and all the other ones are parallel, the exchanges move this reversed spin, and we have a random walk on the atoms, which goes from $i$ to $j$ with rate $|J_{ij}|/2$. The energies of a magnon are those of this random walk, and we have:
+
+\begin{proposition}
+The energies of a magnon, with their densities, are the same for the crystals of type $ABAB\ldots$ and $ABCABC\ldots$, with the same $J_1,J_2<0$, and are given by
+$$|J_1|\left(3-\cos k_1-\cos k_2-\cos(k_1-k_2)\right)+|J_2|\left(3-|g(k)|\cos q\right)$$
+with $k_1,k_2,q\in[0,2\pi]$ being uniform, and with $g(k)=1+e^{ik_1}+e^{ik_2}$.
+\end{proposition}
+
+\begin{proof}
+By Fourier transform in the planes, the random walk becomes for each $k=(k_1,k_2)$ a walk on the line formed by the planes, with diagonal terms $|J_1|(3-\cos k_1-\cos k_2-\cos(k_1-k_2))+3|J_2|$, and with the terms between consecutive planes being $-|J_2|g(k)/2$ or its conjugate, up to a phase, depending on the way in which the planes are stacked. On a line all these phases can be removed, by multiplying the vectors by suitable phases, one plane after another. So we can replace $g(k)$ by $|g(k)|$, for any stacking, and the Fourier transform on the line gives the result.
+\end{proof}
+
+The same fact, with the same proof, is known for the electrons, see \cite{hum}. Thus the formula in Theorem 8.1 is what we should expect for cadmium too. With the couplings of the first model it reads $1-2m\simeq0.00087\,T^{3/2}$, with $T$ in nanokelvins, so at 10 nK the full crystal loses only 3\% of its magnetization.
+
+Let us look now at the diluted crystal. Here we have a random walk on the occupied atoms, with the same rates. On the infinite cluster this should become at big distances a usual diffusion, as it was proved in \cite{bbi} for a similar walk, with a certain matrix $D_p$, normalized as above, so that the energies are $<D_pk,k>$ for small momentum. This matrix is smaller than $D$, because the walk must go around the empty places. The relation between the magnons of a diluted ferromagnet and the conductivity of a random network goes back to Kirkpatrick \cite{kir}. We are led in this way to the following question:
+
+\begin{question}
+For $p_c<p<1$, is it true that we have
+$$\frac{1}{2}-m\simeq\frac{\zeta(3/2)}{8\pi^{3/2}\nu\sqrt{\det D_p}}\,T^{3/2}$$
+with $m$ being the average over the infinite cluster, and with $\nu$ being the number of its spins, per unit of volume?
+\end{question}
+
+There are 2 problems here. If we neglect the interactions between the magnons, the formula follows from the asymptotics of the return probabilities of the random walk, which are known for the percolation on $\mathbb Z^d$, see \cite{bha}. The second problem, which is the main one, is that of the interactions.
+
+The matrix $D_p$ can be computed by solving a linear system, as for the conductivity of a network of resistors. The program {\tt magnons.py} does this, for samples of up to $34^3$ cells, with $J_2=0.9J_1$. The ratio $D_p/D$ is almost the same in the planes and along the axis, and here is its horizontal value, with the coefficient of $T^{3/2}$ in the above formula, for $T$ in units of $|J_1|$, and with the ordering temperature $T_c$ from the previous section, divided by its value at $p=1$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$p$&1&0.7&0.5&0.35&0.25\\
+\hline
+$D_p/D$&1&0.61&0.35&0.15&0.033\\
+\hline
+coefficient of $T^{3/2}$&0.045&0.13&0.42&2.1&33\\
+\hline
+$T_c(p)/T_c(1)$&1&0.57&0.30&0.13&0.039\\
+\hline
+\end{tabular}
+\end{center}
+
+Observe that the first and the last line are close, over a factor of 30. Thus the ordering temperature of the diluted crystal is roughly given by the diffusion on the percolation cluster, as follows:
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,0)--(8.6,0) node[right] {$p$};\draw[->] (0,0)--(0,4.6);
+\foreach \x/\l in {1.6/.2,3.2/.4,4.8/.6,6.4/.8,8/1} \draw (\x,.06)--(\x,-.06) node[below] {\small $\l$};
+\foreach \y/\l in {1/.25,2/.5,3/.75,4/1} \draw (.06,\y)--(-.06,\y) node[left] {\small $\l$};
+\draw[blue,thick,dashed] plot[smooth] coordinates {(1.594,0) (2,.132) (2.8,.605) (4,1.415) (5.6,2.45) (8,4)};
+\foreach \p in {(2,.132),(2.8,.605),(4,1.415),(5.6,2.45),(8,4)} \fill[blue] \p circle (.06);
+\draw[magenta,very thick] plot[smooth] coordinates {(1.594,0) (2.02,.157) (2.8,.524) (4,1.215) (5.6,2.30) (8,4)};
+\foreach \p in {(2.02,.157),(2.8,.524),(4,1.215),(5.6,2.30),(8,4)} \fill[magenta] \p circle (.07);
+\node[blue] at (4.3,2.2) {\small $D_p/D$};\node[magenta] at (6.6,1.9) {\small $T_c(p)/T_c(1)$};
+\end{tikzpicture}
+
+{\small The diffusion on the percolation cluster, and the ordering temperature.}
+\end{center}
+
+In order to test the magnons themselves, we can compare them with the random permutations from the previous section, which are exact, up to statistical errors, for the same random samples. In a finite box we use the exact energies of the magnons, which are the eigenvalues of the random walk on the big cluster, we neglect the interactions between the magnons, and we take the small clusters in their state of minimal energy. The average of the square of the total $S^z$, divided by the square of the number of spins, and multiplied by 1000, is as follows, as computed by the program {\tt magnon\_check.py}:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$p$&1&1&1&0.5&0.5&0.5&0.25&0.25&0.25\\
+\hline
+$T/|J_1|$&0.4&0.3&0.2&0.15&0.1&0.06&0.03&0.02&0.01\\
+\hline
+permutations&81.6&82.4&82.8&78.4&81.2&82.7&46.9&53.6&61.1\\
+\hline
+free magnons&81.6&82.4&83.0&78.2&81.1&82.8&43.3&51.8&60.5\\
+\hline
+\end{tabular}
+\end{center}
+
+For $p=1$ and $p=0.5$ the agreement is very good. For $p=0.25$ the true magnetization is slightly bigger than the one given by the free magnons, and the difference becomes smaller when lowering the temperature. So the interactions between the magnons are visible in natural cadmium, and this test, in small boxes, does not decide the above question. For natural cadmium the magnons are 30 times softer than in the full crystal, and this is another way of understanding why the couplings $J_1,J_2$ alone give an order at only 1.6 nK. The far couplings and the magnetic forces, that we discuss now, will change this.
+
+\section{Far couplings and magnetic forces}
+
+With an ordering temperature of only $1.6$ nK, the other couplings can no longer be neglected. For instance $J_3$ is 7 nK, and has the opposite sign, and the magnetic coupling $B$ is 10 nK. These forces decay slowly, so there is no percolation threshold for them, but they compete with each other. In the similar compound Eu$_x$Sr$_{1-x}$S, where the first neighbors want to be parallel, and the second ones opposite, the ferromagnetic order disappears at $x=0.51$, much before the percolation threshold, which is $0.13$, and is replaced by a spin glass, see \cite{mbi}. So we must see if this happens for cadmium.
+
+The quantum model can no longer be simulated, because of the signs, so we look at classical spins, which are vectors of length 1. We have to discuss first a well-known subtlety. The sum of the magnetic forces over a big sample depends on its shape, because they decay as $r^{-3}$. In general a big ferromagnet splits into long domains, having different directions, and this is not a loss of the order. So we work inside one domain, which is long in the direction of its magnetization, and where there are no poles on the surface, so that the term depending on the shape is 0. The corresponding forces in a periodic box, with all the images, are given by the method of Ewald, see \cite{lps}, and are computed by the program {\tt ewald.py}. For the full crystal, with all the spins parallel, the energy is $-3.53$ kHz per spin when the spins are in the planes, and $-3.37$ kHz when they are along the axis, so the planes are preferred.
+
+The program {\tt classical.c} simulates these spins, by using copies of the same sample at several temperatures, which are exchanged from time to time. In order to find the ordering temperature we use the average $m^2$ of the square of the magnetization, and the number $R$, which is the average of its power 4, divided by $(m^2)^2$. This is the number $R$ from section 7, which is close to 1 when there is order, and to $5/3$ when there is no order, if all the directions are equivalent. For natural cadmium, with all the forces of the first model, here are the values of $R$, and the magnetization of the state of minimal energy, with samples of $L\times L\times L/2$ cells:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$T$ (kHz)&0.24&0.28&0.32&0.38&0.44&minimal energy\\
+\hline
+$L=6$&1.12&1.17&1.22&1.30&1.39&0.85\\
+\hline
+$L=8$&1.11&1.16&1.22&1.34&1.45&0.80\\
+\hline
+$L=10$&1.09&1.15&1.24&1.40&1.55&0.77\\
+\hline
+$L=12$&1.07&1.12&1.21&1.44&1.59&0.74\\
+\hline
+\end{tabular}
+\end{center}
+
+The curves for the different sizes cross between $0.29$ and $0.35$ kHz, and by using $m^2$ as in section 7 we obtain values between $0.32$ and $0.36$ kHz. So, for the sizes that we can reach, the classical spins are ferromagnetic below this temperature. For the full crystal the magnetization of the state of minimal energy is 1. In natural cadmium the directions of the spins fluctuate from place to place, and this magnetization still decreases with the size, so its limit is not known. Here are the ordering temperatures obtained in this way, in kHz, for the first model, and for the quantum spins of section 7:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$p$&classical, $J_1,J_2$&classical, all forces&quantum, $J_1,J_2$\\
+\hline
+1&1.38&2.0&0.87\\
+\hline
+0.25&0.1&0.32&0.034\\
+\hline
+\end{tabular}
+\end{center}
+
+The numbers for $p=0.25$ are only estimates, because the samples are small. We can see that in natural cadmium the far forces are much more important than in the full crystal, because they repair the network of the close neighbors, which is almost cut into pieces.
+
+What about the quantum spins, with all the forces? For the couplings $J_1,J_2$ the quantum temperature is 63\% of the classical one at $p=1$, and about 34\% at $p=0.25$. For the full crystal, by using the same percentage, we expect an order at about 60 nK. For natural cadmium it is not clear which percentage should be used, because the number of important neighbors is between those of the 2 cases. With the 2 percentages we obtain 5 and 10 nK, so we can imagine an order at several nanokelvins. However, the percentage at $p=0.25$ is itself not certain, because the classical temperature with $J_1,J_2$ only, that we took to be $0.1$ kHz, still depends on the size, going from $0.17$ to $0.08$ kHz in our samples. This is not a theorem, and not a computation with a known error, and we have the following question:
+
+\begin{question}
+What is the ordering temperature of natural cadmium, with all the forces, and is the order a true ferromagnetic one, in the limit of big samples?
+\end{question}
+
+By a well-known argument of Imry and Ma \cite{ima}, disorder can destroy the order, even when it is weak, provided that it acts on the spins as a random field. In our case the disorder is in the couplings, and does not choose a direction for the magnetization by itself. But the magnetic forces mix the directions of the spins with the directions in space, and with random places of the spins this can have a similar effect, for samples which are much bigger than ours.
+
+Finally, let us go back to the second model from section 4, where $J_1$ has the opposite sign. By using the same programs we found no magnetization, for $p=1$ and for $p=0.25$. However, this does not mean that there is no order. For the full crystal the state of minimal energy can be found exactly, as follows:
+
+\begin{theorem}
+For the second model, with all the forces, and with classical spins in periodic boxes of $L\times L\times L/2$ cells, with $L=6,8,10,12$, the minimal energy is $-1.7285$ kHz per spin. It is attained when the spins are parallel to a line of neighbors, constant along the lines of the planes having this direction, and with alternating signs from one line to the next one, in the same plane.
+\end{theorem}
+
+\begin{proof}
+We use the method of Luttinger and Tisza \cite{lti}. If we replace the condition that all the spins have length 1 by the condition that the average of the squares of the lengths is 1, the minimal energy can only decrease, and by Fourier transform it becomes half of the smallest eigenvalue of a $6\times6$ matrix, over all the momenta of the box. The program {\tt stripes.py} computes these eigenvalues, and finds the minimum $-1.7285$, at the 3 momenta corresponding to the above states, for the 3 directions of the lines. Since these states have spins of length 1, and have this energy, they are of minimal energy for the initial problem too.
+\end{proof}
+
+Here are these stripes, in 2 consecutive planes, with the spins of the atoms $(i,j,l)$ from Proposition 7.5 being $(-1)^{j+l}$ times a fixed vector, in the direction of $a_1$:
+
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\foreach \b/\o/\n in {0/0/A,1/8/B} {
+\node at ({\o+2.7},3.35) {$\n$};
+\foreach \j in {0,1,2,3} \foreach \i in {0,1,2,3,4} {
+\draw[gray!40] ({\o+\i+.5*\j-.5},{.866*\j})--({\o+\i+.5*\j+.5},{.866*\j});}
+\foreach \j in {0,1,2} \foreach \i in {0,1,2,3,4} \draw[gray!40] ({\o+\i+.5*\j},{.866*\j})--({\o+\i+.5*\j+.5},{.866*\j+.866});
+\foreach \j in {0,1,2} \foreach \i in {1,2,3,4} \draw[gray!40] ({\o+\i+.5*\j},{.866*\j})--({\o+\i+.5*\j-.5},{.866*\j+.866});
+\foreach \j in {0,1,2,3} \foreach \i in {0,1,2,3,4} {
+\pgfmathtruncatemacro{\q}{mod(\j+\b,2)}
+\ifnum\q=0 \draw[magenta,thick,->] ({\o+\i+.5*\j-.3},{.866*\j})--({\o+\i+.5*\j+.3},{.866*\j});\else \draw[blue,thick,->] ({\o+\i+.5*\j+.3},{.866*\j})--({\o+\i+.5*\j-.3},{.866*\j});\fi}}
+\end{tikzpicture}
+
+{\small The stripes in the second model, for the full crystal, in 2 consecutive planes.}
+\end{center}
+
+For the first model the same method gives the minimum $-3.5266$ kHz, attained by the parallel spins in the planes. So the full crystal is a ferromagnet with the first model, and has stripes with the second one.
+
+For natural cadmium, with the second model, let $U$ be the sum of the squares of the 3 overlaps between the state of minimal energy and the stripes, divided by the number of spins. For the full crystal $U=1$, and for $p=0.25$ we obtain the following values, with the last line being for spins with random directions:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+&$L=6$&$L=8$&$L=10$\\
+\hline
+$U$, minimal energy&$0.126\pm0.009$&$0.074\pm0.006$&$0.034\pm0.005$\\
+\hline
+$U$, random directions&0.019&0.008&0.004\\
+\hline
+\end{tabular}
+\end{center}
+
+Thus the stripes are visible at small distances, but $U$ decreases with the size, and there is no sign of a true order. In conclusion, the 2 models which cannot be separated by the echo of a powder have very different magnetic properties, and the experiment with a single crystal, suggested in section 4, is interesting for this reason too.
+
+\section{Cadmium as a superconductor}
+
+Natural cadmium becomes superconducting at $0.517$ K \cite{fdi}, and at low temperature a magnetic field of 28 gauss \cite{ham} is needed for destroying this. In silver such a problem does not appear. We have here the following simple fact:
+
+\begin{proposition}
+In the critical field of $28$ gauss the energy of a spin of cadmium is about $620$ nK. On the other hand, the field created by the spins of natural cadmium, when they are all parallel, is $M=0.46$ gauss, and for $p=1$ it is $1.8$ gauss.
+\end{proposition}
+
+\begin{proof}
+The first number is $\mu B/k_B$, with $\mu$ being $0.61$ nuclear magnetons, the average of the 2 isotopes. The energies are $\pm$ this number. For the second one, the formula is $M=\mu_0p\mu/V$, with $V=21.2$ \AA$^3$ being the volume per atom.
+\end{proof}
+
+The first number is much bigger than the ordering temperature. Thus, if we keep the metal normal by using a magnetic field, the spins will be aligned by this field, and not by their couplings. So, the spontaneous order can only appear inside the superconductor. The second number shows that the spins are too weak for destroying the superconductivity by their magnetic field. They can also act on the electrons directly, by the hyperfine coupling, and this is what happens in the example below.
+
+This situation, with nuclei which want to be parallel inside a superconductor, was discovered for the indium nuclei in AuIn$_2$, which order at 35 $\mu$K, with the superconductivity appearing at 207 mK \cite{rhp}. The theory in \cite{kbb} predicts there that the superconducting electrons, which have opposite spins, do not accept a uniform order, but only a modulated one, with a period which is long for the nuclei, and short for the electrons. The couplings between close neighbors are practically the same as in the normal metal. For cadmium, with the first model, we will compute this structure below, at $p=1$.
+
+Let us see now what an experiment could do. As for silver, one starts with a big field, say 7 tesla, and with the metal at 1 or 2 mK. The spins approach the temperature of the metal in a time $T_1$ given by $T_1T\simeq0.6$ seconds times kelvins \cite{ade}, measured above 1 K. If this law remains valid, $T_1$ is 5 minutes at 2 mK, and 10 minutes at 1 mK, and one must wait several times more. Then the field is removed, slowly enough for the spins to have at any moment a common temperature, and quickly enough for the heat of the metal not to enter. If the entropy of the spins remains constant, the numbers are as follows, with the final temperatures being computed from the entropy in section 6, for natural cadmium, and for the first model:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+temperature of the metal (mK)&3&2&1\\
+\hline
+polarization at 7 tesla&0.48&0.65&0.92\\
+\hline
+entropy, divided by its maximal value&0.83&0.67&0.25\\
+\hline
+final temperature of the spins (nK)&24--26&14--16&below 10\\
+\hline
+critical field after this (gauss)&27.78&27.70&27.59\\
+\hline
+\end{tabular}
+\end{center}
+
+Thus the interesting region can be approached with a starting temperature of 1 mK, which is not extreme. With samples enriched in the isotopes 111 or 113 all the temperatures become several times bigger, and with 2 different concentrations one could see directly the effect of the percolation. The last line will be explained in a moment.
+
+What is less clear is how to look at the spins, since the superconductor does not let the magnetic field enter. For AuIn$_2$ this was solved by measuring the critical field itself, which feels the nuclei \cite{rhp}. The explanation is that in the normal metal the nuclei gain energy by aligning with the field, while in the superconductor there is no field. So the normal metal is favored, and a smaller field is enough for destroying the superconductivity. The precise result is as follows:
+
+\begin{theorem}
+Consider a long sample, parallel to the field, and assume that in zero field the nuclei have the same properties in the normal metal and in the superconductor. Let $B_0$ be the critical field without nuclei, and $M$ be the field created by the nuclei, when they are all parallel. Then the critical field $B_c$ satisfies
+$$\sqrt{B_0^2+M^2}-M\leq B_c\leq B_0$$
+for any couplings between the nuclei. For free spins, at constant entropy, we have the formula
+$$B_c=\sqrt{B_0^2+P^2M^2}-PM$$
+with $P$ being the polarization of the nuclei, in the normal metal.
+\end{theorem}
+
+\begin{proof}
+Let $f(B)$ be the free energy of the nuclei, per unit of volume, in the normal metal. The normal metal and the superconductor have the same total energy when
+$$\frac{B_c^2}{2\mu_0}+f(0)-f(B_c)=\frac{B_0^2}{2\mu_0}$$
+because $B_0^2/2\mu_0$ is the difference coming from the electrons, and $B_c^2/2\mu_0$ is the one coming from the field. The function $f$ is concave, and does not change with the sign of $B$, so the magnetization $-f'(B)$ is between $0$ and its maximal value $M/\mu_0$, for $B\geq0$. Thus $f(0)-f(B)$ is between $0$ and $MB/\mu_0$, which gives the first formula, because the equation $B_c^2+2MB_c=B_0^2$ has the solution on the left. At constant entropy we must use the energy instead of the free energy, and its derivative is again the opposite of the magnetization, so the same proof applies. For free spins the entropy depends only on $P$, so the energy is $-PMB/\mu_0$, and we obtain the second formula.
+\end{proof}
+
+At first order, the critical field decreases by $PM$. For natural cadmium the minimal value is $27.55$ gauss, instead of 28, and for $p=1$ it is $26.2$ gauss. When $B_c$ is crossed the spins have no time for taking the temperature of the metal, so the constant entropy is the good hypothesis here, with an error of a few percent on $B_0-B_c$, coming from the couplings. This gives the last line of the above table, computed by the program {\tt critical.py}. So the critical field measures the entropy of the nuclei, which is exactly what we need in order to know their temperature, by using the results in section 6.
+
+In AuIn$_2$ the nuclei take quickly the temperature of the metal, so we must use the free energy. All the numbers are known, namely $B_0=14.5$ gauss, $M=10.1$ gauss, spin $9/2$, magnetic moment $\mu$ of 5.5 nuclear magnetons, and order at $T_c=37$ $\mu$K. In the mean field approximation, the free energy of a nucleus is the minimum over $m\in[0,1]$ of the following quantity:
+$$F(m)=\frac{lm^2}{2}-T\ln\left(\sum_{s=-9/2}^{9/2}\exp\left(\frac{2s(\mu B+lm)}{9T}\right)\right)\quad,\quad l=\frac{27}{11}\,T_c$$
+
+Here $m$ is the magnetization, divided by its maximal value, and $l$ is the strength of the couplings, chosen such that the order appears at $T_c$. With this function we can compute $B_c$ by solving the equation in the above proof, and compare with the measurements, without any free parameter:
+
+\begin{center}
+\begin{tikzpicture}[xscale=1,yscale=1]
+\draw[->] (0,0)--(10.7,0) node[right] {$T$};
+\draw[->] (0,0)--(0,4.5) node[right] {$B_c$};
+\foreach \x/\t in {0/20,2/30,4/40,6/50,8/60,10/70} \draw (\x,.06)--(\x,-.06) node[below] {\small \t};
+\foreach \y/\t in {0/8,1.2/10,2.4/12,3.6/14} \draw (.06,\y)--(-.06,\y) node[left] {\small \t};
+\draw[gray,dashed] (0,3.9)--(10.4,3.9) node[above,black] {\small $B_0$};
+\draw[brown,dashed] (3.4,0)--(3.4,3.7); \node[brown] at (3.95,.3) {\small order};
+\draw[blue,thick] plot[smooth] coordinates {(0.00,0.20) (0.40,0.31) (0.80,0.44) (1.20,0.59) (1.60,0.78) (2.00,1.00) (2.40,1.27) (2.80,1.63) (3.00,1.84) (3.20,2.10) (3.40,2.39) (3.60,2.68) (3.80,2.90) (4.00,3.07) (4.40,3.30) (4.80,3.44) (5.40,3.57) (6.00,3.64) (7.00,3.71) (8.00,3.75) (9.00,3.77) (10.00,3.79)};
+\foreach \x/\y in {24.9/8.7,29.9/8.9,31.1/9.2,35.6/9.5,35.6/10.0,36.1/11.4,37.5/11.9,41.2/13.8,41.4/14.2,69.4/14.3} \fill[magenta] ({(\x-20)*.2},{(\y-8)*.6}) circle (.07);
+\end{tikzpicture}
+
+{\small The critical field of AuIn$_2$, in gauss, with $T$ in microkelvins. The points are read from Figure 2 in \cite{rhp}.}
+\end{center}
+
+The agreement is good, except just below the ordering temperature, where the measured field is smaller by up to $1.8$ gauss. The points are those for the sample which was cooled the best. For less cooling the critical field found in \cite{rhp} is bigger, by up to $2.3$ gauss at the lowest temperatures, and this dependence on the past, attributed there to magnetic domains, is not explained by our theorem. We should mention too that the nuclear field must be screened inside the superconductor. If this costs energy, up to $M^2/2\mu_0$, the lower bound in the theorem becomes $B_0-M$, which is $4.4$ gauss for AuIn$_2$ instead of $7.6$, but makes a difference of only $0.004$ gauss for natural cadmium.
+
+The situations for AuIn$_2$ and cadmium are in fact opposite. In AuIn$_2$ the energy of a nucleus in the critical field is at most 3 $\mu$K, much less than the ordering temperature, so the nuclei align only because of their order, and $B_c$ shows this order. In cadmium the nuclei are aligned by the critical field itself, ordered or not, so $B_c$ shows their entropy, but almost nothing about their order.
+
+There is one more effect, which was neglected above. Aligned nuclei act on the spins of the electrons, by the hyperfine coupling, and this is bad for the superconductivity. For cadmium, by using $T_1T\simeq0.6$, the relation of Korringa, and the heat capacity of the electrons from \cite{ham}, we find that the energy of an electron changes by about $10$ mK for $p=0.25$, and $40$ mK for $p=1$, when all the nuclei are aligned. This must be compared with the gap of the superconductor, about $0.9$ K, and the square of the quotient gives a relative decrease of $B_c$, which is less than $0.01$ gauss for $p=0.25$, and about $0.1$ gauss for $p=1$. For indium the measured decrease of $B_c$ is bigger than the one allowed by the magnetization \cite{hta}, so such effects could be important there. We are led to the following question:
+
+\begin{question}
+How can one see the order of the nuclei of cadmium, inside the superconductor?
+\end{question}
+
+The first point is to know if the nuclei are cold enough. For this we can use the entropy, which is constant during the experiment. For the couplings $J_1,J_2$ the random permutations from section 7 give the energy as function of $T$, and by integrating we obtain the entropy $S_c$ at the ordering temperature, by the program {\tt critical\_entropy.py}. Then we can find the polarization which is needed, the temperature of the metal giving it at 7 tesla, and the corresponding critical field:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$p$&$S_c/(p\ln 2)$&polarization&metal (mK)&critical field (gauss)\\
+\hline
+1&0.61&0.70&1.8&26.76\\
+\hline
+0.25&0.29&0.90&1.1&27.59\\
+\hline
+\end{tabular}
+\end{center}
+
+For comparison, for silver the entropy at the ordering temperature was found to be $0.54\ln 2$ \cite{tuo}. Thus the dilution makes the order more difficult, but these temperatures of the metal are realistic. In natural cadmium the far couplings and the magnetic forces should make the order appear at a bigger entropy, so the last line is a pessimistic one.
+
+The second point is to know which order must be looked for. As observed by Anderson and Suhl \cite{ans}, in a superconductor the electrons are paired, with opposite spins, and do not feel a uniform exchange field, so a part of the coupling between distant spins is lost. In our case this is not a detail:
+
+\begin{theorem}
+Let $e$ be the energy per nucleus which comes from the electrons aligned by the uniform order, and $\xi$ be the coherence length. When the spins are in the planes, and turn by the angle $qc/2$ from a plane to the next one, with $1/\xi\ll q\ll 1/c$, the energy per nucleus in the superconductor, compared to the uniform order in the normal metal, is
+$$E(q)\simeq Aq^2+\frac{\pi e}{2\xi q}$$
+with $A$ coming from the couplings between the planes. The minimum is attained at $q=(\pi e/4A\xi)^{1/3}$. For the first model at $p=1$ this is a helix along the axis, with period between $130$ and $165$~\AA, meaning about $50$ planes.
+\end{theorem}
+
+\begin{proof}
+In the normal metal the energy of our state is $Aq^2$ for $q$ small, with $A=-\sum_dJ_d\,z_d^2/16$, the sum being over the neighbors, with $z_d$ being the vertical part of the distance. In the superconductor, according to the theory of Bardeen, Cooper and Schrieffer at $T=0$, the part of the response of the electrons which is lost at momentum $q$ is
+$$\int_0^1g\left(\frac{\pi q\xi x}{2}\right)dx\quad,\quad g(y)=\frac{\sinh^{-1}y}{y\sqrt{1+y^2}}$$
+which is 1 at $q=0$. With $y=\sinh u$ the integral of $g$ over $[0,\infty)$ is that of $u/\sinh u$, which is $\pi^2/4$. Thus for $q\xi$ big the lost part is $\pi/(2q\xi)$, as in \cite{ans}, and this gives the formula in the statement, and then the minimum.
+
+For cadmium at $p=1$, the computation of the hyperfine coupling made before gives $e\simeq21$ nK, and the couplings of the first model give $A\simeq48$ nK\,\AA$^2$. With $\xi=7600$ \AA{} \cite{kit} the above formula gives a period of 175 \AA, and the exact minimum, computed by the program {\tt helix.py}, gives 165 \AA. There is another way of finding $e$, by integrating over the space the formula for the couplings from section 4, without the damping, and this gives 52 nK, and a period of 127 \AA. So the 2 estimates of $e$ are quite different, but the period depends only on $e^{1/3}$.
+\end{proof}
+
+Here is this order, with the axis being horizontal, and with one plane out of 4 being represented, for the first value of $e$:
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[gray!60] (-.3,0)--(12.3,0);
+\foreach \i in {0,1,...,30} {
+\pgfmathsetmacro{\t}{24*\i}
+\draw[magenta,thick,->] ({.4*\i-.22*sin(\t)},{-.8*cos(\t)})--({.4*\i+.22*sin(\t)},{.8*cos(\t)});}
+\draw[blue,<->] (0,-1.15)--(6,-1.15) node[midway,below] {\small 165 \AA};
+\end{tikzpicture}
+
+{\small The order of the nuclei of cadmium inside the superconductor, for the first model, at $p=1$.}
+\end{center}
+
+For electrons without a crystal we have $A=e/12k_F^2$, and the above formula for $q$ is the one found in \cite{ans}, which would give a period of 47 \AA. In our crystal $A$ is much bigger, and so is the period.
+
+A uniform order inside the superconductor would lose the whole energy $e$, which is at least 21 nK, and another $20$ nK for the screening of its magnetic field, out of a total of only 42 nK. So the uniform order is impossible. For the helix both losses are small, less than $0.4$ nK in total, because the magnetic screening is reduced by $1+(\lambda q)^2$, with $\lambda=1100$ \AA{} being the penetration depth. Thus the ordering temperature should remain practically the same as in the normal metal. For the second model the stripes change sign at the distance of the atoms, so they are not affected by the superconductivity.
+
+We can answer now the question. The magnetic field does not enter the superconductor, but the neutrons do, and their scattering on a nucleus depends on its spin. The order of silver was seen in this way \cite{tuo}, by using a crystal made of one isotope, with the metal at about 0.1 mK, and with a polarization of 95\% obtained at 7 tesla. After removing the field, the new reflection was visible for about half an hour, the heat coming mostly from the neutrons. For cadmium the 2 models give different pictures. The helix gives 2 new reflections around each reflection of the crystal, displaced along the axis by about $0.04$ in units of $2\pi/c$. The stripes give new reflections in the middle, between those of the crystal, in the directions of the planes. The isotope 113 must be avoided, because it absorbs the neutrons, with a cross section of 20600 barns, but for the isotope 111 this is only 24 barns, less than the 91 barns of the isotope of silver which was used \cite{sea}. The part of the scattering which depends on the spin is not well known for the isotope 111, but the value given in \cite{sea}, which is $0.3\pm0.3$ barns, is similar to that for silver. By mixing the isotope 111 with isotopes without spin one can choose any $p$. 
+
+There is also an advantage with respect to silver. In a normal metal the nuclei are heated by the electrons, during the time $T_1$. In a superconductor far below its critical temperature almost all the electrons are paired, and this relaxation disappears, see \cite{hsl}. So once the field is removed, the nuclei of cadmium should stay cold for much longer than $T_1$, if there are no other sources of heat. In conclusion, such an experiment looks possible, and would answer at the same time the question about the sign of $J_1$. What remains is the diluted case:
+
+\begin{question}
+For $p_c<p<1$, what is the order of the nuclei inside the superconductor, and how does the period of the helix depend on $p$?
+\end{question}
+
+Since the magnons become softer when $p$ decreases, we can expect a smaller period, with the helix being perturbed by the random places of the spins.
+
+There is one more reason for cadmium being interesting here. In AuIn$_2$ all the indium atoms have a spin, while in cadmium the concentration $p$ can be chosen, and the crystal can be squeezed along its soft axis, which should change the ratio $J_1/J_2$. So we have in principle 2 parameters for studying the relation between dilution, magnetism and superconductivity, in a crystal made of a single element.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+
+\bibitem{ade}H. Alloul and R. Deltour, Spin-echo measurements of spin-spin interactions in metals: tin and cadmium, {\em Phys. Rev.} {\bf 183} (1969), 414--421.
+
+\bibitem{afr}H. Alloul and C. Froidevaux, Nuclear-magnetic-resonance spin echoes in alloys, {\em Phys. Rev.} {\bf 163} (1967), 324--335.
+
+\bibitem{and}P.W. Anderson, A mathematical model for the narrowing of spectral lines by exchange or motion, {\em J. Phys. Soc. Japan} {\bf 9} (1954), 316--339.
+
+\bibitem{ans}P.W. Anderson and H. Suhl, Spin alignment in the superconducting state, {\em Phys. Rev.} {\bf 116} (1959), 898--900.
+
+\bibitem{aht}E.R. Andrew, W.S. Hinshaw and R.S. Tiffen, NMR in rapidly rotated metallic aluminium and cadmium, {\em J. Magn. Reson.} {\bf 15} (1974), 191--195.
+
+\bibitem{lch}Banica 2.2 and Claude 5.6, The magnificent disorder inside solid helium-3, zenodo:25694940 (2026).
+
+\bibitem{bha}M.T. Barlow and B.M. Hambly, Parabolic Harnack inequality and local limit theorem for percolation clusters, {\em Electron. J. Probab.} {\bf 14} (2009), 1--26.
+
+\bibitem{bbi}N. Berger and M. Biskup, Quenched invariance principle for simple random walk on percolation clusters, {\em Probab. Theory Related Fields} {\bf 137} (2007), 83--120.
+
+\bibitem{bue}J.E. Bj\"ornberg and D. Ueltschi, Critical temperature of Heisenberg models on regular trees, via random loops, {\em J. Stat. Phys.} {\bf 173} (2018), 1369--1385.
+
+\bibitem{bjd}J.E. Bj\"ornberg and D. Ueltschi, Decay of transverse correlations in quantum Heisenberg models, {\em J. Math. Phys.} {\bf 56} (2015), 043303.
+
+\bibitem{blo}F. Bloch, Zur Theorie des Ferromagnetismus, {\em Z. Phys.} {\bf 61} (1930), 206--219.
+
+\bibitem{dls}F.J. Dyson, E.H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, {\em J. Stat. Phys.} {\bf 18} (1978), 335--383.
+
+\bibitem{ehm}R.J. Elliott, B.R. Heap, D.J. Morgan and G.S. Rushbrooke, Equivalence of the critical concentrations in the Ising and Heisenberg models of ferromagnetism, {\em Phys. Rev. Lett.} {\bf 5} (1960), 366--367.
+
+\bibitem{fdi}R.E. Fassnacht and J.R. Dillinger, Isotope effect in superconducting cadmium, {\em Phys. Rev. B} {\bf 2} (1970), 4442--4444.
+
+\bibitem{fis}M.E. Fisher, Critical temperatures of anisotropic Ising lattices. II. General upper bounds, {\em Phys. Rev.} {\bf 162} (1967), 480--485.
+
+\bibitem{fka}C.M. Fortuin and P.W. Kasteleyn, On the random-cluster model. I. Introduction and relation to other models, {\em Physica} {\bf 57} (1972), 536--564.
+
+\bibitem{gsi}C.W. Garland and J. Silverman, Elastic constants of cadmium from 4.2 K to 300 K, {\em Phys. Rev.} {\bf 119} (1960), 1218--1222, with a correction in {\bf 127} (1962), 2287.
+
+\bibitem{gri}G. Grimmett, The random-cluster model, Springer (2006).
+
+\bibitem{ham}D.G. Hamblen, The critical magnetic field curves of superconducting molybdenum and cadmium above 0.03 degrees K, PhD thesis, University of Illinois (1969).
+
+\bibitem{hum}T. Hanisch, G.S. Uhrig and E. M\"uller-Hartmann, Lattice dependence of saturated ferromagnetism in the Hubbard model, {\em Phys. Rev. B} {\bf 56} (1997), 13960--13982.
+
+\bibitem{hsl}L.C. Hebel and C.P. Slichter, Nuclear spin relaxation in normal and superconducting aluminum, {\em Phys. Rev.} {\bf 113} (1959), 1504--1519.
+
+\bibitem{hta}T. Herrmannsd\"orfer and D. Tayurskii, The impact of nuclear magnetism on superconductivity in a metal with nuclear electric quadrupole splitting: indium, {\em J. Low Temp. Phys.} {\bf 124} (2001), 257--269.
+
+\bibitem{ima}Y. Imry and S.K. Ma, Random-field instability of the ordered state of continuous symmetry, {\em Phys. Rev. Lett.} {\bf 35} (1975), 1399--1401.
+
+\bibitem{jpr}J. Jakli\v c and P. Prelov\v sek, Lanczos method for the calculation of finite-temperature quantities in correlated systems, {\em Phys. Rev. B} {\bf 49} (1994), 5065--5068.
+
+\bibitem{kes}H. Kesten, Percolation theory for mathematicians, Birkh\"auser (1982).
+
+\bibitem{kir}S. Kirkpatrick, Percolation and conduction, {\em Rev. Mod. Phys.} {\bf 45} (1973), 574--588.
+
+\bibitem{kit}C. Kittel, Introduction to solid state physics, Wiley (2005).
+
+\bibitem{kbb}M.L. Kuli\'c, A.I. Buzdin and L.N. Bulaevskii, Theory of interplay of nuclear magnetism and superconductivity in AuIn$_2$, {\em Phys. Rev. B} {\bf 56} (1997), R11415--R11418.
+
+\bibitem{lps}S.W. de Leeuw, J.W. Perram and E.R. Smith, Simulation of electrostatic systems in periodic boundary conditions. I. Lattice sums and dielectric constants, {\em Proc. R. Soc. London A} {\bf 373} (1980), 27--56.
+
+\bibitem{lmz}C.D. Lorenz, R. May and R.M. Ziff, Similarity of percolation thresholds on the hcp and fcc lattices, {\em J. Stat. Phys.} {\bf 98} (2000), 961--970.
+
+\bibitem{lti}J.M. Luttinger and L. Tisza, Theory of dipole interaction in crystals, {\em Phys. Rev.} {\bf 70} (1946), 954--964.
+
+\bibitem{mbi}H. Maletta, Magnetic ordering in Eu$_x$Sr$_{1-x}$S, a diluted Heisenberg system with competing interactions, {\em J. Appl. Phys.} {\bf 53} (1982), 2185--2190.
+
+\bibitem{olo}A.S. Oja and O.V. Lounasmaa, Nuclear magnetic ordering in simple metals at positive and negative nanokelvin temperatures, {\em Rev. Mod. Phys.} {\bf 69} (1997), 1--136.
+
+\bibitem{oab}OpenAI, Bloch's law for finite-range Heisenberg ferromagnets in three dimensions, github (2026).
+
+\bibitem{oai}OpenAI, Spontaneous magnetization in the quantum Heisenberg ferromagnet, github (2026).
+
+\bibitem{phi}N.E. Phillips, Low-temperature heat capacities of gallium, cadmium, and copper, {\em Phys. Rev.} {\bf 134} (1964), A385--A391.
+
+\bibitem{pbm}L. Pierre, B. Bernu and L. Messio, High temperature series expansions of $S=1/2$ Heisenberg spin models: algorithm to include the magnetic field with optimized complexity, {\em SciPost Phys.} {\bf 17} (2024), 105.
+
+\bibitem{rhp}S. Rehmann, T. Herrmannsd\"orfer and F. Pobell, Interplay of nuclear magnetism and superconductivity in AuIn$_2$, {\em Phys. Rev. Lett.} {\bf 78} (1997), 1122--1125.
+
+\bibitem{rbs}M. Rigol, T. Bryant and R.R.P. Singh, Numerical linked-cluster approach to quantum lattice models, {\em Phys. Rev. Lett.} {\bf 97} (2006), 187202.
+
+\bibitem{rki}M.A. Ruderman and C. Kittel, Indirect exchange coupling of nuclear magnetic moments by conduction electrons, {\em Phys. Rev.} {\bf 96} (1954), 99--102.
+
+\bibitem{rus}G.S. Rushbrooke, On the theory of randomly dilute Ising and Heisenberg ferromagnetics, {\em J. Math. Phys.} {\bf 5} (1964), 1106--1116.
+
+\bibitem{sea}V.F. Sears, Neutron scattering lengths and cross sections, {\em Neutron News} {\bf 3} (1992), 29--37.
+
+\bibitem{sye}M.F. Sykes and J.W. Essam, Exact critical percolation probabilities for site and bond problems in two dimensions, {\em J. Math. Phys.} {\bf 5} (1964), 1117--1127.
+
+\bibitem{tcs}Teo 2.2 and Claude 5.6, Spin temperature and entropy in silver crystals, zenodo:25684138 (2026).
+
+\bibitem{tsi}F. Thompson and R.R.P. Singh, Griffiths-McCoy singularities in the dilute transverse-field Ising model: a numerical linked cluster expansion study, {\em Phys. Rev. E} {\bf 99} (2019), 032129.
+
+\bibitem{tif}R.S. Tiffen, NMR in rapidly rotated metals, PhD thesis, University of Nottingham (1975).
+
+\bibitem{tot}B. T\'oth, Improved lower bound on the thermodynamic pressure of the spin 1/2 Heisenberg ferromagnet, {\em Lett. Math. Phys.} {\bf 28} (1993), 75--84.
+
+\bibitem{tuo}J.T. Tuoriniemi, K.K. Nummila, R.T. Vuorinen, O.V. Lounasmaa, A. Metz, K. Siemensmeyer, M. Steiner, K. Lefmann, K.N. Clausen and F.B. Rasmussen, Neutron experiments on antiferromagnetic nuclear order in silver at picokelvin temperatures, {\em Phys. Rev. Lett.} {\bf 75} (1995), 3744--3747.
+
+\end{thebibliography}
+\end{document}
