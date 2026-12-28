@@ -1,0 +1,25 @@
+{
+  "title": "Sound, spins and percolation in cadmium crystals",
+  "description": "<p>The crystal of cadmium is made of planes which are far from each other, and 1/4 of its nuclei, placed at random, have spin 1/2. We compute the speed of sound in this crystal, and we study then the spins, which form a kind of diluted silver. The average over the random places can be done exactly in several situations. For the spin echo we obtain a product over the atoms, and a model with 3 parameters, where the close neighbors want to be parallel, and with only the usual magnetic forces, explains an experiment from 1969. A second model, with opposite sign for the first neighbors, gives a comparable agreement, and we show that the echo of a single crystal would decide between the 2 models. We compute the entropy, as a polynomial in the concentration at each order in the inverse temperature. We prove then that ferromagnetic spins 1/2 are less ordered than the Potts model with 4 states, so that no order is possible at small concentration. Natural cadmium is just above the percolation threshold, and with the first model our simulations suggest an ordering temperature of about 1.6 nanokelvins for the main couplings, and a bigger one when all the forces are taken into account. With the second model the full crystal is not a ferromagnet, but has stripes. In both cases, without magnetic field, the order must appear inside the superconductor. There a uniform order is not possible, and we show that for the full crystal the ferromagnet of the first model must become a helix, with a period of about 150 &Aring;, which could be seen with neutrons.</p><p>This record contains the paper and the programs, in Python, C and C++.</p><p>Use of AI: this work was done together with Claude 5.6 (Anthropic), who wrote most of the text, proofs, programs and computations, in discussion with the author. GPT (OpenAI) wrote 2 reports on earlier versions, with corrections and with some of the proofs.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "cadmium",
+    "nuclear magnetism",
+    "spin echo",
+    "diluted ferromagnet",
+    "percolation",
+    "Potts model",
+    "random permutations",
+    "magnons",
+    "superconductivity",
+    "helical order"
+  ]
+}
